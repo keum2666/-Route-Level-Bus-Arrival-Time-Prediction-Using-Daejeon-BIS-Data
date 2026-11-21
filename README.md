@@ -117,7 +117,7 @@ bis-travel-time-practice/
 |---|---|---|---|---|
 | SON1 | LightGBM + XGBoost 평균, 피처 19개. 대회·연습 노선 매칭 포함 | [son1.md](experiments/son1/son1.md) | [son1.py](experiments/son1/son1.py) | 25.198 |
 | SON2 | 목·금은 SON1, 일요일만 CatBoost | [son2.md](experiments/son2/son2.md) | [son2.py](experiments/son2/son2.py) | 24.887 |
-| SON3 | 목·금은 SON1, 일요일은 연습용 노선의 일요일로 배운 보정을 곱함 | [son3.md](experiments/son3/son3.md) | [son3.py](experiments/son3/son3.py) | 아직 제출 전 |
+| SON3 | 목·금은 SON1, 일요일은 연습용 노선의 일요일로 배운 보정을 곱함 | [son3.md](experiments/son3/son3.md) | [son3.py](experiments/son3/son3.py) | 24.596 |
 
 ```bash
 python experiments/son3/son3.py     # 검증 표 출력 후 submissions/SON3_submission.csv 저장
