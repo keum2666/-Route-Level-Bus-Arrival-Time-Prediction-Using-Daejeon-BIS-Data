@@ -101,3 +101,10 @@ bis-travel-time-practice/
     ```
 
 4) 대회 데이터: `test`에 정답이 없음. 제출 방식과 리더보드 규칙은 [EVALUATION.md](EVALUATION.md)를 참고함
+## 팀 실험 기록
+
+- [연습용 4개 노선 분석](eda/eda_102_511.ipynb)과 [노선 유형화·앙상블·SHAP·대회 노선 매칭](notebooks/route_type_ensemble.ipynb)
+- [대회 노선 매칭과 첫 제출 기록](대회_노선_매칭과_첫_제출.md)
+- [SON2 모델과 점수](son2.md), [SON2 재현 노트북](notebooks/son2_validation.ipynb)
+
+Python 3.12 환경에 `requirements.txt`의 패키지와 Jupyter 커널용 `ipykernel`을 설치함. EDA 노트북에는 `seaborn`도 필요함. 연습용 데이터는 위 실습 안내에 따라 내려받음. 대회 노선 매칭과 SON2를 다시 실행하려면 수업에서 받은 `대회_학생용.zip`을 저장소 루트에 둠. SON2 노트북은 SON1 CSV가 없으면 같은 모델로 다시 생성함. ZIP과 제출 CSV는 각자 로컬에 보관함.
