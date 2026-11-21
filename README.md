@@ -89,7 +89,8 @@ bis-travel-time-practice/
 │  ├─ common.py         공통 코드 (데이터 불러오기, 기본 피처 19개, 모델, 제출 파일 검사)
 │  ├─ son1/             son1.md, son1.py
 │  ├─ son2/             son2.md, son2.py
-│  └─ son3/             son3.md, son3.py, son3_experiments.py
+│  ├─ son3/             son3.md, son3.py, son3_experiments.py
+│  └─ son4/             son4.md, son4.py, son4_experiments.py
 ├─ src/
 │  └─ evaluate.py       제출 파일 채점 (MAE, RMSE, 첨두시간, 노선별)
 ├─ notebooks/           실습 노트북과 실험 노트북
@@ -118,12 +119,13 @@ bis-travel-time-practice/
 | SON1 | LightGBM + XGBoost 평균, 피처 19개. 대회·연습 노선 매칭 포함 | [son1.md](experiments/son1/son1.md) | [son1.py](experiments/son1/son1.py) | 25.198 |
 | SON2 | 목·금은 SON1, 일요일만 CatBoost | [son2.md](experiments/son2/son2.md) | [son2.py](experiments/son2/son2.py) | 24.887 |
 | SON3 | 목·금은 SON1, 일요일은 연습용 노선의 일요일로 배운 보정을 곱함 | [son3.md](experiments/son3/son3.md) | [son3.py](experiments/son3/son3.py) | 24.596 |
+| SON4 | 목·금은 SON1, 일요일은 SON1과 CatBoost 예측 중 작은 값. 연습용을 학습에 쓰지 않음 | [son4.md](experiments/son4/son4.md) | [son4.py](experiments/son4/son4.py) | 24.806 |
 
 ```bash
 python experiments/son3/son3.py     # 검증 표 출력 후 submissions/SON3_submission.csv 저장
 ```
 
-- 노트북: [연습용 4개 노선 분석](eda/eda_102_511.ipynb), [노선 유형화·앙상블·SHAP·대회 노선 매칭](notebooks/route_type_ensemble.ipynb), [SON2 검증](notebooks/son2_validation.ipynb), [SON3 실행](notebooks/son3.ipynb)
+- 노트북: [연습용 4개 노선 분석](eda/eda_102_511.ipynb), [노선 유형화·앙상블·SHAP·대회 노선 매칭](notebooks/route_type_ensemble.ipynb), [SON2 검증](notebooks/son2_validation.ipynb), [SON3 실행](notebooks/son3.ipynb), [SON4 실행](notebooks/son4.ipynb)
 - 실습 내용 정리: [docs/실습_정리.md](docs/실습_정리.md)
 
 Python 3.12 환경에 `requirements.txt`의 패키지와 Jupyter 커널용 `ipykernel`을 설치함. EDA 노트북에는 `seaborn`도 필요함. 연습용 데이터는 위 실습 안내에 따라 내려받음(SON3 코드는 없으면 자동으로 받음). 대회 원본은 저장소 루트의 `대회_학생용.zip`에 있고, 예측 CSV는 `submissions/`에 있음. 대회 자료와 제출 파일이 담겨 있으므로 이 저장소는 비공개로 유지함.
