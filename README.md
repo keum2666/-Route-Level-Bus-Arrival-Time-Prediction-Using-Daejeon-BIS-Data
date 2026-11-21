@@ -82,10 +82,17 @@ bis-travel-time-practice/
 ├─ data/                데이터 폴더 (내려받은 파일이 들어감, git에는 올리지 않음)
 │  ├─ practice/         연습용 데이터 (train, test)
 │  └─ final/            대회 데이터 (대회 시작 때 받음)
+├─ docs/
+│  └─ 실습_정리.md       실습 내용 정리 (무엇을 예측하고 어떻게 나누고 채점하는지)
+├─ eda/                 연습용 노선 분석 노트북과 결과
+├─ experiments/         팀 제출 실험. 제출 하나마다 폴더 하나 (설명 md + 실행 py)
+│  ├─ common.py         공통 코드 (데이터 불러오기, 기본 피처 19개, 모델, 제출 파일 검사)
+│  ├─ son1/             son1.md, son1.py
+│  ├─ son2/             son2.md, son2.py
+│  └─ son3/             son3.md, son3.py, son3_experiments.py
 ├─ src/
 │  └─ evaluate.py       제출 파일 채점 (MAE, RMSE, 첨두시간, 노선별)
-├─ notebooks/
-│  └─ baseline_lightgbm.ipynb   실습 코드 (Part 1 데이터, Part 2 모델)
+├─ notebooks/           실습 노트북과 실험 노트북
 └─ submissions/         제출 파일 저장 위치
 ```
 
@@ -101,10 +108,22 @@ bis-travel-time-practice/
     ```
 
 4) 대회 데이터: `test`에 정답이 없음. 제출 방식과 리더보드 규칙은 [EVALUATION.md](EVALUATION.md)를 참고함
+
 ## 팀 실험 기록
 
-- [연습용 4개 노선 분석](eda/eda_102_511.ipynb)과 [노선 유형화·앙상블·SHAP·대회 노선 매칭](notebooks/route_type_ensemble.ipynb)
-- [대회 노선 매칭과 첫 제출 기록](대회_노선_매칭과_첫_제출.md)
-- [SON2 모델과 점수](son2.md), [SON2 재현 노트북](notebooks/son2_validation.ipynb)
+제출 하나마다 `experiments/sonN/` 폴더에 설명(`sonN.md`)과 실행 코드(`sonN.py`)를 둠. 새 실험도 같은 방식으로 추가함.
 
-Python 3.12 환경에 `requirements.txt`의 패키지와 Jupyter 커널용 `ipykernel`을 설치함. EDA 노트북에는 `seaborn`도 필요함. 연습용 데이터는 위 실습 안내에 따라 내려받음. 대회 원본은 저장소 루트의 `대회_학생용.zip`에 있고, 예측 CSV는 `submissions/`에 있음. SON2 노트북은 SON1 CSV가 없으면 같은 모델로 다시 생성함. 대회 자료와 제출 파일이 담겨 있으므로 이 저장소는 비공개로 유지함.
+| 제출 | 내용 | 설명 | 코드 | 대회 퍼블릭 MAE |
+|---|---|---|---|---|
+| SON1 | LightGBM + XGBoost 평균, 피처 19개. 대회·연습 노선 매칭 포함 | [son1.md](experiments/son1/son1.md) | [son1.py](experiments/son1/son1.py) | 25.198 |
+| SON2 | 목·금은 SON1, 일요일만 CatBoost | [son2.md](experiments/son2/son2.md) | [son2.py](experiments/son2/son2.py) | 24.887 |
+| SON3 | 목·금은 SON1, 일요일은 연습용 노선의 일요일로 배운 보정을 곱함 | [son3.md](experiments/son3/son3.md) | [son3.py](experiments/son3/son3.py) | 아직 제출 전 |
+
+```bash
+python experiments/son3/son3.py     # 검증 표 출력 후 submissions/SON3_submission.csv 저장
+```
+
+- 노트북: [연습용 4개 노선 분석](eda/eda_102_511.ipynb), [노선 유형화·앙상블·SHAP·대회 노선 매칭](notebooks/route_type_ensemble.ipynb), [SON2 검증](notebooks/son2_validation.ipynb), [SON3 실행](notebooks/son3.ipynb)
+- 실습 내용 정리: [docs/실습_정리.md](docs/실습_정리.md)
+
+Python 3.12 환경에 `requirements.txt`의 패키지와 Jupyter 커널용 `ipykernel`을 설치함. EDA 노트북에는 `seaborn`도 필요함. 연습용 데이터는 위 실습 안내에 따라 내려받음(SON3 코드는 없으면 자동으로 받음). 대회 원본은 저장소 루트의 `대회_학생용.zip`에 있고, 예측 CSV는 `submissions/`에 있음. 대회 자료와 제출 파일이 담겨 있으므로 이 저장소는 비공개로 유지함.
