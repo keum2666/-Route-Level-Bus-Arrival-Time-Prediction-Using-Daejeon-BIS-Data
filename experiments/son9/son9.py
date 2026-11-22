@@ -8,9 +8,7 @@ SON3와 같은 2단계 방식이고 세 가지가 다름.
 
 연습용 4개 노선의 일요일 정답을 보정 모델 학습에 씀. 노선·정류장 ID는 넣지 않음.
 
-실행:  python experiments/son9/son9.py   (검증 표 출력 후 CSV 2개 저장, 약 6분)
-       submissions/SON9_submission.csv       배율 70% 적용 (제출용)
-       submissions/SON9_full_submission.csv  배율 100% 적용 (비교용)
+실행:  python experiments/son9/son9.py   (검증 표 출력 후 submissions/SON9_submission.csv 저장, 약 6분)
 설명:  experiments/son9/son9.md
 """
 import sys
@@ -128,7 +126,7 @@ def main():
     factor = pd.Series(fit_factor(x_practice, p_sun.tt_sec, x_contest), index=c_sun.index)
     son1 = stored('SON1', c_test)                 # 목·금: 실제로 제출했던 SON1 값
     outputs = {}
-    for name, strength in [('SON9', STRENGTH), ('SON9_full', 1.0)]:
+    for name, strength in [('SON9', STRENGTH), ('배율 100%', 1.0)]:
         prediction = son1.copy()
         prediction[c_sun.index] = apply(x_contest, factor, strength)
         outputs[name] = prediction
@@ -138,7 +136,7 @@ def main():
         '일요일 SON1 평균': s1_sun.p_act.groupby(route).mean(),
         '일요일 SON4식 평균': x_contest.base.groupby(route).mean(),
         'SON9 평균': outputs['SON9'][c_sun.index].groupby(route).mean(),
-        'SON9 100% 평균': outputs['SON9_full'][c_sun.index].groupby(route).mean(),
+        '배율 100%일 때 평균': outputs['배율 100%'][c_sun.index].groupby(route).mean(),
         '배율 중앙값(100%)': factor.groupby(route).median(),
     })
     print('\n[적용 확인] 대회 노선 일요일(초)')
@@ -153,8 +151,7 @@ def main():
         diff = (outputs['SON9'] - stored(other, c_test)).abs()[sunday]
         print(f'{other} 제출값과 SON9의 일요일 평균 차이: {diff.mean():.2f}초')
     print(f'목·금 SON1 유지: {(~sunday).sum():,}행 / 일요일 보정: {sunday.sum():,}행')
-    for name, prediction in outputs.items():
-        write_submission(c_test, prediction, name, overwrite=True)
+    write_submission(c_test, outputs['SON9'], 'SON9', overwrite=True)
 
 
 if __name__ == '__main__':

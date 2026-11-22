@@ -47,4 +47,4 @@
 - 피처 구성(16·12·11·10개), 잎 수, 트리 수를 바꿔도 27.95~28.14초로 차이가 0.2초 이내였음.
 - 회차 여부, 일요일 배차 비율을 피처로 넣어도 차이가 0.03초 이내였음.
 
-[SON9 제출 CSV(배율 70%)](../../submissions/SON9_submission.csv) · [비교용 CSV(배율 100%)](../../submissions/SON9_full_submission.csv) · [실행 노트북](../../notebooks/son9.ipynb)
+[SON9 제출 CSV](../../submissions/SON9_submission.csv) · [실행 노트북](../../notebooks/son9.ipynb)
