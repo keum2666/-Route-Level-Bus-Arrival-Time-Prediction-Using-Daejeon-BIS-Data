@@ -1,6 +1,8 @@
 # 다섯 번째 제출(SON5)에서 사용한 모델과 피처
 
-팀원이 만든 제출임. 실행 코드(`son5.py`, `son5_compare.py`, `no_practice.py`, `search_best.py`, `final_search.py`)와 제출 CSV는 아직 이 저장소에 없음. 받으면 이 폴더에 추가함. 공통 코드: [common.py](../common.py)
+재현 코드: [son5.py](son5.py) · 공통 코드: [common.py](../common.py)
+
+팀원이 만든 제출임. 팀원의 원본 코드는 이 저장소에 없고, [son5.py](son5.py)는 아래 설명대로 다시 짠 코드임(결과는 맨 아래 "재현 코드 결과").
 
 | 테스트 요일 | 모델 | 피처 |
 |---|---|---|
@@ -48,3 +50,22 @@
 | min(SON1, SON2 CatBoost, 새 앙상블) | 30.217(토) | 셋 중 작은 값 조합 중 2위 |
 
 기준은 LightGBM base_time 단독 CV 25.92초.
+
+## 재현 코드 결과
+
+[son5.py](son5.py)는 위 설명의 방법과 피처 세트 3종을 그대로 따랐음. 새 모델의 하이퍼파라미터는 알 수 없어 SON1의 LightGBM, SON2의 CatBoost와 같은 값을 썼고, 그래서 예측값이 실제 제출 파일과 똑같지는 않음. 실제 제출 파일과의 차이는 목·금 평균 0.56초(중앙값 0.2초), 일요일 평균 1.37초(중앙값 0초), 상관계수 0.9997임.
+
+| 방법 (재현 코드, 대회 4-fold) | 평일 평균 | 토 |
+|---|---:|---:|
+| SON1 | 23.452 | 30.891 |
+| 새 LightGBM (safe_stoptype) | 23.574 | 30.849 |
+| 새 LightGBM (safe_stops) | 23.593 | 30.867 |
+| 새 CatBoost (base_time) | 23.828 | 30.833 |
+| 새 앙상블 | 23.514 | 30.637 |
+| **SON5 목·금**: SON1 0.5 + 새 앙상블 0.5 | **23.448** | 30.717 |
+| SON4 일요일 방식: min(SON1, SON2 CatBoost) | | 30.244 |
+| **SON5 일요일**: min(SON1, SON2 CatBoost, 새 CatBoost) | | **30.236** |
+
+재현 코드에서는 SON5의 개선 폭이 목·금 0.004초, 일요일 0.008초로 팀원 검증(0.037초, 0.044초)보다 작았음. 퍼블릭 점수가 좋아지지 않은 것과 같은 방향임. 대회 일요일에서 선택된 비율은 SON2 CatBoost 39%, 새 CatBoost 32%, SON1 29%였음.
+
+[SON5 제출 CSV(팀원, 퍼블릭 24.853)](../../submissions/SON5_submission.csv) · [재현 코드 CSV(미제출)](../../submissions/SON5_reproduced_submission.csv)
