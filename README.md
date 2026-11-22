@@ -93,7 +93,9 @@ bis-travel-time-practice/
 │  ├─ son4/             son4.md, son4.py, son4_experiments.py
 │  ├─ son5/             son5.md, son5.py (팀원 제출을 재현한 코드)
 │  ├─ son6/             son6.md, son6.py, son6_experiments.py
-│  └─ son7/             son7.md, son7.py, son7_experiments.py
+│  ├─ son7/             son7.md, son7.py, son7_experiments.py
+│  ├─ son8/             son8.md, son8.py, son8_experiments.py
+│  └─ son9/             son9.md, son9.py, son9_experiments.py
 ├─ src/
 │  └─ evaluate.py       제출 파일 채점 (MAE, RMSE, 첨두시간, 노선별)
 ├─ notebooks/           실습 노트북과 실험 노트북
@@ -126,12 +128,14 @@ bis-travel-time-practice/
 | SON5 | 목·금은 SON1과 새 앙상블 반반, 일요일은 세 예측 중 작은 값. 연습용을 쓰지 않음 | [son5.md](experiments/son5/son5.md) | [son5.py](experiments/son5/son5.py) (재현) | 24.853 |
 | SON6 | 목·금은 SON5, 일요일은 SON5 90% + 새 LightGBM(전체 노선 + 노선별 평균) 10% | [son6.md](experiments/son6/son6.md) | [son6.py](experiments/son6/son6.py) | 24.820 |
 | SON7 | 목·금은 SON2, 일요일은 SON5 기준으로 새 모델이 더 짧게 예측한 행만 절반 반영 | [son7.md](experiments/son7/son7.md) | [son7.py](experiments/son7/son7.py) | 미기록 |
+| SON8 | 목·금은 SON6 75% + 새 CatBoost 25%, 일요일은 SON6를 구간의 평일 통행시간과 비교해 제한적으로 줄임 | [son8.md](experiments/son8/son8.md) | [son8.py](experiments/son8/son8.py) | 미기록 |
+| SON9 | 목·금은 SON1, 일요일은 SON4 예측에 연습용 일요일로 배운 보정 배율을 70%만 곱함 | [son9.md](experiments/son9/son9.md) | [son9.py](experiments/son9/son9.py) | 미제출 |
 
 ```bash
 python experiments/son3/son3.py     # 검증 표 출력 후 submissions/SON3_submission.csv 저장
 ```
 
-- 노트북: [연습용 4개 노선 분석](eda/eda_102_511.ipynb), [노선 유형화·앙상블·SHAP·대회 노선 매칭](notebooks/route_type_ensemble.ipynb), [SON2 검증](notebooks/son2_validation.ipynb), [SON3 실행](notebooks/son3.ipynb), [SON4 실행](notebooks/son4.ipynb), [SON6 실행](notebooks/son6.ipynb), [SON7 실행](notebooks/son7.ipynb)
+- 노트북: [연습용 4개 노선 분석](eda/eda_102_511.ipynb), [노선 유형화·앙상블·SHAP·대회 노선 매칭](notebooks/route_type_ensemble.ipynb), [SON2 검증](notebooks/son2_validation.ipynb), [SON3 실행](notebooks/son3.ipynb), [SON4 실행](notebooks/son4.ipynb), [SON6 실행](notebooks/son6.ipynb), [SON7 실행](notebooks/son7.ipynb), [SON8 실행](notebooks/son8.ipynb), [SON9 실행](notebooks/son9.ipynb)
 - 실습 내용 정리: [docs/실습_정리.md](docs/실습_정리.md)
 
 Python 3.12 환경에 `requirements.txt`의 패키지와 Jupyter 커널용 `ipykernel`을 설치함. EDA 노트북에는 `seaborn`도 필요함. 연습용 데이터는 위 실습 안내에 따라 내려받음(SON3 코드는 없으면 자동으로 받음). 대회 원본은 저장소 루트의 `대회_학생용.zip`에 있고, 예측 CSV는 `submissions/`에 있음. 대회 자료와 제출 파일이 담겨 있으므로 이 저장소는 비공개로 유지함.
