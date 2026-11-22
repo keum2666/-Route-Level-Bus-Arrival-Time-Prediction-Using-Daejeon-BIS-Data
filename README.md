@@ -90,7 +90,8 @@ bis-travel-time-practice/
 │  ├─ son1/             son1.md, son1.py
 │  ├─ son2/             son2.md, son2.py
 │  ├─ son3/             son3.md, son3.py, son3_experiments.py
-│  └─ son4/             son4.md, son4.py, son4_experiments.py
+│  ├─ son4/             son4.md, son4.py, son4_experiments.py
+│  └─ son5/             son5.md (코드는 팀원에게 받아 추가 예정)
 ├─ src/
 │  └─ evaluate.py       제출 파일 채점 (MAE, RMSE, 첨두시간, 노선별)
 ├─ notebooks/           실습 노트북과 실험 노트북
@@ -120,6 +121,7 @@ bis-travel-time-practice/
 | SON2 | 목·금은 SON1, 일요일만 CatBoost | [son2.md](experiments/son2/son2.md) | [son2.py](experiments/son2/son2.py) | 24.887 |
 | SON3 | 목·금은 SON1, 일요일은 연습용 노선의 일요일로 배운 보정을 곱함 | [son3.md](experiments/son3/son3.md) | [son3.py](experiments/son3/son3.py) | 24.596 |
 | SON4 | 목·금은 SON1, 일요일은 SON1과 CatBoost 예측 중 작은 값. 연습용을 학습에 쓰지 않음 | [son4.md](experiments/son4/son4.md) | [son4.py](experiments/son4/son4.py) | 24.806 |
+| SON5 | 목·금은 SON1과 새 앙상블 반반, 일요일은 세 예측 중 작은 값. 연습용을 쓰지 않음 | [son5.md](experiments/son5/son5.md) | 팀원 보관(미추가) | 24.853 |
 
 ```bash
 python experiments/son3/son3.py     # 검증 표 출력 후 submissions/SON3_submission.csv 저장
