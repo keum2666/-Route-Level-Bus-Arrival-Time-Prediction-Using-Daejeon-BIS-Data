@@ -138,13 +138,13 @@ bis-travel-time-practice/
 | SON10 | 목·금은 SON8, 일요일은 SON9 보정 모델에 피처 1개(구간 평일 중앙값 ÷ 1단계 예측)를 더해 다시 학습 | [son10.md](experiments/son10/son10.md) | [son10.py](experiments/son10/son10.py) | 24.497 |
 | SON11 | 목·금은 SON9에 연습용 목·금으로 배운 LightGBM 보정 50%, 일요일은 SON4에 CatBoost 보정을 더한 값과 SON9를 반반 | [son11.md](experiments/son11/son11.md) | [son11.py](experiments/son11/son11.py) | 미기록 |
 | SON12 | 목·금은 SON10, 일요일은 SON10 25% + 새 LightGBM 보정 50% + 새 CatBoost 보정 25% | [son12.md](experiments/son12/son12.md) | [son12.py](experiments/son12/son12.py) | 24.472 |
-| SON13 | 목·금은 LightGBM(min_child_samples=10)+XGBoost 85% + SON8 CatBoost 15%, 회차 구간은 학습일 중앙값과 반반. 일요일은 SON12 | [son13.md](experiments/son13/son13.md) | [son13.py](experiments/son13/son13.py) | **24.421** |
+| SON13 | 목·금은 LightGBM(min_child_samples=10)+XGBoost 85% + SON8 CatBoost 15%, 회차 구간은 학습일 중앙값과 반반. 일요일은 SON12 | [son13.md](experiments/son13/son13.md) | [son13.py](experiments/son13/son13.py) | 24.421 |
 | SON14-1 | SON13 + 목·금 운행 피처 12개(같은 버스·같은 시간대에 지난 정류장 수·거리 등) | [son14.md](experiments/son14/son14.md) | [son14.py](experiments/son14/son14.py) | 미제출 |
 | SON14-2 | SON13 + 목·금 시간대 안 위치 2개 + 시간대 종류 | [son14.md](experiments/son14/son14.md) | [son14_2.py](experiments/son14/son14_2.py) | 미제출 |
 | SON14-3 | SON13 + 목·금 `frac_hour`(거리로 추정한 몇 시 몇 분쯤) | [son14.md](experiments/son14/son14.md) | [son14_3.py](experiments/son14/son14_3.py) | 미기록 |
-| SON14-4 | SON13 + 목·금 `frac_hour2`(구간 통행시간 누적으로 추정한 몇 시 몇 분쯤). 대회 평일 3-fold 23.422 → 23.165 | [son14.md](experiments/son14/son14.md) | [son14_4.py](experiments/son14/son14_4.py) | 미기록 |
+| SON14-4 | SON13 + 목·금 `frac_hour2`(구간 통행시간 누적으로 추정한 몇 시 몇 분쯤). 대회 평일 3-fold 23.422 → 23.165 | [son14.md](experiments/son14/son14.md) | [son14_4.py](experiments/son14/son14_4.py) | **24.219** |
 
-대회 퍼블릭 RMSE는 SON8 49.905초, SON9 47.876초, SON10 47.460초, SON12 47.430초, SON13 47.156초임.
+대회 퍼블릭 RMSE는 SON8 49.905초, SON9 47.876초, SON10 47.460초, SON12 47.430초, SON13 47.156초, SON14-4 46.814초임.
 
 ```bash
 python experiments/son3/son3.py     # 검증 표 출력 후 submissions/SON3_submission.csv 저장
