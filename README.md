@@ -130,10 +130,10 @@ bis-travel-time-practice/
 | SON6 | 목·금은 SON5, 일요일은 SON5 90% + 새 LightGBM(전체 노선 + 노선별 평균) 10% | [son6.md](experiments/son6/son6.md) | [son6.py](experiments/son6/son6.py) | 24.820 |
 | SON7 | 목·금은 SON2, 일요일은 SON5 기준으로 새 모델이 더 짧게 예측한 행만 절반 반영 | [son7.md](experiments/son7/son7.md) | [son7.py](experiments/son7/son7.py) | 미기록 |
 | SON8 | 목·금은 SON6 75% + 새 CatBoost 25%, 일요일은 SON6를 구간의 평일 통행시간과 비교해 제한적으로 줄임 | [son8.md](experiments/son8/son8.md) | [son8.py](experiments/son8/son8.py) | 24.755 |
-| SON9 | 목·금은 SON1, 일요일은 SON4 예측에 연습용 일요일로 배운 보정 배율을 70%만 곱함 | [son9.md](experiments/son9/son9.md) | [son9.py](experiments/son9/son9.py) | **24.557** |
-| SON10 | 목·금은 SON8, 일요일은 SON9 보정 모델에 피처 1개(구간 평일 중앙값 ÷ 1단계 예측)를 더해 다시 학습 | [son10.md](experiments/son10/son10.md) | [son10.py](experiments/son10/son10.py) | 미기록 |
+| SON9 | 목·금은 SON1, 일요일은 SON4 예측에 연습용 일요일로 배운 보정 배율을 70%만 곱함 | [son9.md](experiments/son9/son9.md) | [son9.py](experiments/son9/son9.py) | 24.557 |
+| SON10 | 목·금은 SON8, 일요일은 SON9 보정 모델에 피처 1개(구간 평일 중앙값 ÷ 1단계 예측)를 더해 다시 학습 | [son10.md](experiments/son10/son10.md) | [son10.py](experiments/son10/son10.py) | **24.497** |
 
-대회 퍼블릭 RMSE는 SON8 49.905초, SON9 47.876초임.
+대회 퍼블릭 RMSE는 SON8 49.905초, SON9 47.876초, SON10 47.460초임.
 
 ```bash
 python experiments/son3/son3.py     # 검증 표 출력 후 submissions/SON3_submission.csv 저장
