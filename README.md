@@ -134,13 +134,13 @@ bis-travel-time-practice/
 | SON7 | 목·금은 SON2, 일요일은 SON5 기준으로 새 모델이 더 짧게 예측한 행만 절반 반영 | [son7.md](experiments/son7/son7.md) | [son7.py](experiments/son7/son7.py) | 미기록 |
 | SON8 | 목·금은 SON6 75% + 새 CatBoost 25%, 일요일은 SON6를 구간의 평일 통행시간과 비교해 제한적으로 줄임 | [son8.md](experiments/son8/son8.md) | [son8.py](experiments/son8/son8.py) | 24.755 |
 | SON9 | 목·금은 SON1, 일요일은 SON4 예측에 연습용 일요일로 배운 보정 배율을 70%만 곱함 | [son9.md](experiments/son9/son9.md) | [son9.py](experiments/son9/son9.py) | 24.557 |
-| SON10 | 목·금은 SON8, 일요일은 SON9 보정 모델에 피처 1개(구간 평일 중앙값 ÷ 1단계 예측)를 더해 다시 학습 | [son10.md](experiments/son10/son10.md) | [son10.py](experiments/son10/son10.py) | **24.497** |
+| SON10 | 목·금은 SON8, 일요일은 SON9 보정 모델에 피처 1개(구간 평일 중앙값 ÷ 1단계 예측)를 더해 다시 학습 | [son10.md](experiments/son10/son10.md) | [son10.py](experiments/son10/son10.py) | 24.497 |
 | SON11 | 목·금은 SON9에 연습용 목·금으로 배운 LightGBM 보정 50%, 일요일은 SON4에 CatBoost 보정을 더한 값과 SON9를 반반 | [son11.md](experiments/son11/son11.md) | [son11.py](experiments/son11/son11.py) | 미기록 |
-| SON12 | 목·금은 SON10, 일요일은 SON10 25% + 새 LightGBM 보정 50% + 새 CatBoost 보정 25% | [son12.md](experiments/son12/son12.md) | [son12.py](experiments/son12/son12.py) | 미기록 |
-| SON13 | 목·금은 LightGBM(min_child_samples=10)+XGBoost 85% + SON8 CatBoost 15%, 회차 구간은 학습일 중앙값과 반반. 일요일은 SON12 | [son13.md](experiments/son13/son13.md) | [son13.py](experiments/son13/son13.py) | 미기록 |
+| SON12 | 목·금은 SON10, 일요일은 SON10 25% + 새 LightGBM 보정 50% + 새 CatBoost 보정 25% | [son12.md](experiments/son12/son12.md) | [son12.py](experiments/son12/son12.py) | 24.472 |
+| SON13 | 목·금은 LightGBM(min_child_samples=10)+XGBoost 85% + SON8 CatBoost 15%, 회차 구간은 학습일 중앙값과 반반. 일요일은 SON12 | [son13.md](experiments/son13/son13.md) | [son13.py](experiments/son13/son13.py) | **24.421** |
 | SON14 | 일요일은 SON13, 목·금은 구간·시간대별 평일 통행시간 중앙값으로 제한 보정 | [son14.md](experiments/son14/son14.md) | [son14.py](experiments/son14/son14.py) | 미기록 |
 
-대회 퍼블릭 RMSE는 SON8 49.905초, SON9 47.876초, SON10 47.460초임.
+대회 퍼블릭 RMSE는 SON8 49.905초, SON9 47.876초, SON10 47.460초, SON12 47.430초, SON13 47.156초임.
 
 ```bash
 python experiments/son3/son3.py     # 검증 표 출력 후 submissions/SON3_submission.csv 저장

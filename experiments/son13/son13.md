@@ -2,6 +2,8 @@
 
 실행 코드: [son13.py](son13.py) · 버린 실험: [son13_experiments.py](son13_experiments.py) · 공통 코드: [common.py](../common.py)
 
+대회 Public MAE는 **24.421초**, RMSE는 **47.156초**로 팀 내 최고 기록입니다. SON10보다 MAE가 0.076초, SON12보다 0.051초 낮았습니다.
+
 | 테스트 요일 | 모델 | 피처 |
 |---|---|---|
 | **목·금** | 0.85 × (LightGBM **min_child_samples=10** + XGBoost 1:1) + 0.15 × [SON8](../son8/son8.md) CatBoost. **회차 구간**은 학습일 구간·시간대 중앙값과 반반 | LightGBM·XGBoost는 [SON1의 19개](../son1/son1.md#3-첫-제출에서-실제로-사용한-모델과-피처), CatBoost는 SON8과 같음 |
