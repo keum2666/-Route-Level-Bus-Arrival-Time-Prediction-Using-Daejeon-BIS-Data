@@ -138,6 +138,7 @@ bis-travel-time-practice/
 | SON11 | 목·금은 SON9에 연습용 목·금으로 배운 LightGBM 보정 50%, 일요일은 SON4에 CatBoost 보정을 더한 값과 SON9를 반반 | [son11.md](experiments/son11/son11.md) | [son11.py](experiments/son11/son11.py) | 미기록 |
 | SON12 | 목·금은 SON10, 일요일은 SON10 25% + 새 LightGBM 보정 50% + 새 CatBoost 보정 25% | [son12.md](experiments/son12/son12.md) | [son12.py](experiments/son12/son12.py) | 미기록 |
 | SON13 | 목·금은 LightGBM(min_child_samples=10)+XGBoost 85% + SON8 CatBoost 15%, 회차 구간은 학습일 중앙값과 반반. 일요일은 SON12 | [son13.md](experiments/son13/son13.md) | [son13.py](experiments/son13/son13.py) | 미기록 |
+| SON14 | 일요일은 SON13, 목·금은 구간·시간대별 평일 통행시간 중앙값으로 제한 보정 | [son14.md](experiments/son14/son14.md) | [son14.py](experiments/son14/son14.py) | 미기록 |
 
 대회 퍼블릭 RMSE는 SON8 49.905초, SON9 47.876초, SON10 47.460초임.
 
