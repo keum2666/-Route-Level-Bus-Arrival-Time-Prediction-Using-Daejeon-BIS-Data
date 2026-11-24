@@ -12,7 +12,7 @@ import numpy as np
 import pandas as pd
 
 HERE = Path(__file__).resolve().parent
-sys.path[:0] = [str(HERE.parent), str(HERE.parent / 'son14')]
+sys.path[:0] = [str(HERE.parent), str(HERE.parent / 'son14'), str(HERE)]
 from common import SUNDAY, as_category, base_features, catboost_features, load_contest, load_practice, mae, \
     make_catboost, make_lgbm, make_xgb  # noqa: E402
 from son14_features import add_trips  # noqa: E402
@@ -35,7 +35,11 @@ def gbm(learn, rows, extra=(), cols=('frac_mid2',), lgb_kw=None, xgb_kw=None):
     xgb_kw = {'max_depth': 8, **(xgb_kw or {})}
 
     def x(f):
-        r = base_features(f).join(minute2_features(learn, f)[list(cols)])
+        if any(c.endswith('3') for c in cols):   # son16_minute3: 한 시간대 운행까지 채운 분
+            from son16_minute3 import minute3_features
+            r = base_features(f).join(minute3_features(learn, f)[list(cols)])
+        else:
+            r = base_features(f).join(minute2_features(learn, f)[list(cols)])
         for fn in extra:
             r = r.join(fn(f))
         return r
@@ -143,8 +147,47 @@ DEEP_XGB = dict(n_estimators=2000, learning_rate=.04, max_depth=10, min_child_we
 HUBER = dict(objective='huber', alpha=30.0, min_child_samples=5)
 
 
+def sk_forest(learn, rows, kind):
+    """RandomForest / ExtraTrees(허용 모델). 범주는 정수 코드, 결측 시각은 시 + 0.5분. 로그 정답으로 학습해
+    평균 대신 기하평균 쪽(중앙값에 더 가까움)을 예측."""
+    from sklearn.ensemble import ExtraTreesRegressor, RandomForestRegressor
+
+    def x(f):
+        r = base_features(f).join(minute2_features(learn, f)[['frac_mid2']])
+        r['frac_mid2'] = r.frac_mid2.fillna(f.arrive_hour + .5)
+        return r
+    a, b = as_category(x(learn), x(rows))
+    for c in a.columns:
+        if str(a[c].dtype) == 'category':
+            a[c], b[c] = a[c].cat.codes, b[c].cat.codes
+    cls = RandomForestRegressor if kind == 'rf' else ExtraTreesRegressor
+    m = cls(n_estimators=300, min_samples_leaf=3, max_features=.5, n_jobs=16, random_state=0)
+    return np.expm1(m.fit(a, np.log1p(learn.tt_sec)).predict(b))
+
+
+def gbm3(learn, rows, col='frac_mid3'):
+    """frac_mid2 대신 한 시간대 운행까지 채운 분 추정(son16_minute3.py)."""
+    from son16_minute3 import minute3_features
+
+    def x(f):
+        return base_features(f).join(minute3_features(learn, f)[[col]])
+    a, b = as_category(x(learn), x(rows))
+    return np.mean([make_lgbm(min_child_samples=5).fit(a, learn.tt_sec).predict(b),
+                    make_xgb(max_depth=8).fit(a, learn.tt_sec).predict(b)], axis=0)
+
+
 SEED = {'random_state': 1, 'colsample_bytree': .7}
+M3 = ('frac_mid3',)
 CONFIGS = {
+    'cross3': lambda l, r: gbm(l, r, [boundary], cols=M3),
+    'plus_prac3': lambda l, r: plus_prac(l, r, cols=M3),
+    'h3': lambda l, r: gbm(l, r, cols=('frac_hour3',)),
+    'cross_prac3': lambda l, r: plus_prac(l, r, extra=[boundary], cols=M3),
+    'seed13': lambda l, r: gbm(l, r, cols=M3, lgb_kw=SEED, xgb_kw=SEED),
+    'distmin3': lambda l, r: gbm(l, r, extra=[dist_minute], cols=M3),
+    'fill3': gbm3,
+    'rf': lambda l, r: sk_forest(l, r, 'rf'),
+    'et': lambda l, r: sk_forest(l, r, 'et'),
     'big_lgb': lambda l, r: single(l, r, make_lgbm(**BIG_LGB)),
     'deep_xgb': lambda l, r: single(l, r, make_xgb(**DEEP_XGB)),
     'dart': lambda l, r: single(l, r, make_lgbm(**DART)),
