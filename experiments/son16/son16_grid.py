@@ -109,8 +109,31 @@ def gbm_te(learn, rows, mins=20):
                     make_xgb(max_depth=8).fit(a, learn.tt_sec).predict(b)], axis=0)
 
 
+def combo_fn(learn, which):
+    """SON1 peak_distance(거리 × 출퇴근)를 분 단위 시각으로 확장한 조합 피처."""
+    def fn(f):
+        t = minute2_features(learn, f).frac_mid2.fillna(f.arrive_hour + .5)
+        r = pd.DataFrame(index=f.index)
+        close = np.minimum(np.abs(t - 8.0), np.abs(t - 18.0))
+        if 'peak' in which:
+            r['peak_close'] = close
+            r['peak_dist2'] = f.dist_m * np.exp(-close)
+        if 'service' in which:
+            first = f.first_time // 100 + f.first_time % 100 / 60
+            last = f.last_time // 100 + f.last_time % 100 / 60
+            r['since_first'] = t - first
+            r['until_last'] = last - t
+        if 'interval' in which:
+            r['interval_peak'] = f.interval_wd * np.exp(-close)
+        return r
+    return fn
+
+
 SEED = {'random_state': 1, 'colsample_bytree': .7}
 CONFIGS = {
+    'c_peak': lambda l, r: gbm(l, r, extra=[combo_fn(l, ['peak'])]),
+    'c_service': lambda l, r: gbm(l, r, extra=[combo_fn(l, ['service'])]),
+    'c_all': lambda l, r: gbm(l, r, extra=[combo_fn(l, ['peak', 'service', 'interval'])]),
     'h2': lambda l, r: gbm(l, r, cols=('frac_hour2',)),
     'cross_prac': lambda l, r: plus_prac(l, r, extra=[boundary]),
     'seed1': lambda l, r: gbm(l, r, lgb_kw=SEED, xgb_kw=SEED),
