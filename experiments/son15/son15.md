@@ -82,6 +82,6 @@
 
 ## 대회 결과
 
-Public MAE / RMSE: 미기록
+Public MAE / RMSE: **24.050 / 47.046** (SON14-4 24.219 / 46.814). 예상 24.05(23.98~24.12)와 같음. MAE는 0.169초 좋아졌고 RMSE는 0.232초 나빠짐
 
 [SON15 제출 CSV](../../submissions/SON15_submission.csv)
