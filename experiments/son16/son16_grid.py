@@ -129,8 +129,26 @@ def combo_fn(learn, which):
     return fn
 
 
+def single(learn, rows, model):
+    """모델 하나만(SON15 피처: SON1 19개 + frac_mid2)."""
+    def x(f):
+        return base_features(f).join(minute2_features(learn, f)[['frac_mid2']])
+    a, b = as_category(x(learn), x(rows))
+    return model.fit(a, learn.tt_sec).predict(b)
+
+
+BIG_LGB = dict(n_estimators=2000, learning_rate=.05, num_leaves=255, min_child_samples=5)
+DART = dict(boosting_type='dart', n_estimators=800, learning_rate=.1, drop_rate=.1, min_child_samples=5)
+DEEP_XGB = dict(n_estimators=2000, learning_rate=.04, max_depth=10, min_child_weight=3)
+HUBER = dict(objective='huber', alpha=30.0, min_child_samples=5)
+
+
 SEED = {'random_state': 1, 'colsample_bytree': .7}
 CONFIGS = {
+    'big_lgb': lambda l, r: single(l, r, make_lgbm(**BIG_LGB)),
+    'deep_xgb': lambda l, r: single(l, r, make_xgb(**DEEP_XGB)),
+    'dart': lambda l, r: single(l, r, make_lgbm(**DART)),
+    'huber': lambda l, r: single(l, r, make_lgbm(**HUBER)),
     'c_peak': lambda l, r: gbm(l, r, extra=[combo_fn(l, ['peak'])]),
     'c_service': lambda l, r: gbm(l, r, extra=[combo_fn(l, ['service'])]),
     'c_all': lambda l, r: gbm(l, r, extra=[combo_fn(l, ['peak', 'service', 'interval'])]),
