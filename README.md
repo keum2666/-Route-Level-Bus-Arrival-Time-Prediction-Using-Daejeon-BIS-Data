@@ -103,7 +103,8 @@ bis-travel-time-practice/
 │  ├─ son14/            son14.md, son14.py·son14_2~4.py(SON14-1~4), 피처·그리드 코드
 │  ├─ son15/            son15.md, son15.py, 그리드·오차 분석 코드
 │  ├─ son16/            son16.md, son16.py, 그리드·진단 코드
-│  └─ son18/            son18.md, son18.py
+│  ├─ son18/            son18.md, son18.py
+│  └─ son19/            son19.md, son19.py
 ├─ src/
 │  └─ evaluate.py       제출 파일 채점 (MAE, RMSE, 첨두시간, 노선별)
 ├─ notebooks/           실습 노트북과 실험 노트북
@@ -150,6 +151,7 @@ bis-travel-time-practice/
 | SON16 | 목·금은 피처 구성이 다른 LightGBM+XGBoost 7개 평균(SON15, 시 경계 표시, 연습용 데이터 추가, frac_hour2, 시드, 거리 기반 분 등). 일요일은 SON15와 같음 | [son16.md](experiments/son16/son16.md) | [son16.py](experiments/son16/son16.py) | 미기록 |
 | SON17 | SON16 예측이 240초 이하인 목·금 행에 통행시간 분포 중앙값 25% 혼합 | [son17.md](experiments/son17/son17.md) | [son17.py](experiments/son17/son17.py) | 미기록 |
 | SON18 | 목·금은 SON16의 7개 + 분 채우기(한 시간대 운행의 분을 같은 차량 앞·뒤 운행으로 추정) 버전 7개, 14개 평균. 일요일은 SON15와 같음 | [son18.md](experiments/son18/son18.md) | [son18.py](experiments/son18/son18.py) | 미기록 |
+| SON19 | 목·금은 스태킹: 모델 33개(SON18 14개 + RF·ET·CatBoost·큰 모델·분위수 등)의 날짜 fold 예측으로 LightGBM 메타 모델을 학습해 SON18 평균을 보정. 일요일은 SON15와 같음 | [son19.md](experiments/son19/son19.md) | [son19.py](experiments/son19/son19.py) | 미기록 |
 
 대회 퍼블릭 RMSE는 SON8 49.905초, SON9 47.876초, SON10 47.460초, SON12 47.430초, SON13 47.156초, SON14-4 46.814초임.
 

@@ -182,7 +182,17 @@ def gbm3(learn, rows, col='frac_mid3'):
 SEED = {'random_state': 1, 'colsample_bytree': .7}
 M3 = ('frac_mid3',)
 M5 = ('frac_mid5',)
+def quant(a):
+    return dict(lgb_kw={'objective': 'quantile', 'alpha': a},
+                xgb_kw={'objective': 'reg:quantileerror', 'quantile_alpha': a})
+
+
 CONFIGS = {
+    'q10': lambda l, r: gbm(l, r, **quant(.1)),
+    'q25': lambda l, r: gbm(l, r, **quant(.25)),
+    'q75': lambda l, r: gbm(l, r, **quant(.75)),
+    'q90': lambda l, r: gbm(l, r, **quant(.9)),
+    'l2': lambda l, r: gbm(l, r, lgb_kw={'objective': 'regression'}, xgb_kw={'objective': 'reg:squarederror'}),
     'fill5': lambda l, r: gbm(l, r, cols=M5),
     'cross5': lambda l, r: gbm(l, r, [boundary], cols=M5),
     'cross3': lambda l, r: gbm(l, r, [boundary], cols=M3),
