@@ -101,7 +101,8 @@ bis-travel-time-practice/
 │  ├─ son12/            son12.md, son12.py
 │  ├─ son13/            son13.md, son13.py, son13_experiments.py
 │  ├─ son14/            son14.md, son14.py·son14_2~4.py(SON14-1~4), 피처·그리드 코드
-│  └─ son15/            son15.md, son15.py, 그리드·오차 분석 코드
+│  ├─ son15/            son15.md, son15.py, 그리드·오차 분석 코드
+│  └─ son16/            son16.md, son16.py, 그리드·진단 코드
 ├─ src/
 │  └─ evaluate.py       제출 파일 채점 (MAE, RMSE, 첨두시간, 노선별)
 ├─ notebooks/           실습 노트북과 실험 노트북
@@ -145,6 +146,7 @@ bis-travel-time-practice/
 | SON14-3 | SON13 + 목·금 `frac_hour`(거리로 추정한 몇 시 몇 분쯤) | [son14.md](experiments/son14/son14.md) | [son14_3.py](experiments/son14/son14_3.py) | 미기록 |
 | SON14-4 | SON13 + 목·금 `frac_hour2`(구간 통행시간 누적으로 추정한 몇 시 몇 분쯤). 대회 평일 3-fold 23.422 → 23.165 | [son14.md](experiments/son14/son14.md) | [son14_4.py](experiments/son14/son14_4.py) | **24.219** |
 | SON15 | 목·금은 LightGBM(mcs 5)+XGBoost(깊이 8)만, `frac_mid2`(구간 중간 시각). CatBoost·회차 중앙값 뺌. 일요일은 SON12 방식에 1단계 SON1 + `frac_hour2` | [son15.md](experiments/son15/son15.md) | [son15.py](experiments/son15/son15.py) | 미기록 |
+| SON16 | 목·금은 피처 구성이 다른 LightGBM+XGBoost 7개 평균(SON15, 시 경계 표시, 연습용 데이터 추가, frac_hour2, 시드, 거리 기반 분 등). 일요일은 SON15와 같음 | [son16.md](experiments/son16/son16.md) | [son16.py](experiments/son16/son16.py) | 미기록 |
 
 대회 퍼블릭 RMSE는 SON8 49.905초, SON9 47.876초, SON10 47.460초, SON12 47.430초, SON13 47.156초, SON14-4 46.814초임.
 

@@ -1,0 +1,149 @@
+"""SON16 그리드: SON15(대회 평일 3-fold 23.137) 위에 후보를 하나씩. 폴드별 예측을 저장해 섞기도 비교.
+
+후보
+- cross: 시 경계를 넘는 구간(다음 행의 시가 더 큼) / 시간대 첫 행 표시
+- cat_frac: CatBoost(SON2 피처 24개 + frac_mid2). 기존 섞기용 CatBoost는 시간 정보가 없었음
+실행: python experiments/son16/son16_grid.py [config ...]
+"""
+import sys
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+HERE = Path(__file__).resolve().parent
+sys.path[:0] = [str(HERE.parent), str(HERE.parent / 'son14')]
+from common import SUNDAY, as_category, base_features, catboost_features, load_contest, load_practice, mae, \
+    make_catboost, make_lgbm, make_xgb  # noqa: E402
+from son14_features import add_trips  # noqa: E402
+from son14_minute2 import minute2_features  # noqa: E402
+
+OUT = HERE / 'preds'
+
+
+def boundary(f):
+    d = add_trips(f)
+    same_next = d.trip.eq(d.trip.shift(-1)); same_prev = d.trip.eq(d.trip.shift())
+    r = pd.DataFrame(index=d.index)
+    r['cross_next'] = np.where(same_next, (d.arrive_hour.shift(-1) > d.arrive_hour).astype(float), np.nan)
+    r['first_in_hour'] = np.where(same_prev, (d.arrive_hour.shift() < d.arrive_hour).astype(float), np.nan)
+    return r.reindex(f.index)
+
+
+def gbm(learn, rows, extra=(), cols=('frac_mid2',), lgb_kw=None, xgb_kw=None):
+    lgb_kw = {'min_child_samples': 5, **(lgb_kw or {})}
+    xgb_kw = {'max_depth': 8, **(xgb_kw or {})}
+
+    def x(f):
+        r = base_features(f).join(minute2_features(learn, f)[list(cols)])
+        for fn in extra:
+            r = r.join(fn(f))
+        return r
+    a, b = as_category(x(learn), x(rows))
+    return np.mean([make_lgbm(**lgb_kw).fit(a, learn.tt_sec).predict(b),
+                    make_xgb(**xgb_kw).fit(a, learn.tt_sec).predict(b)], axis=0)
+
+
+def dist_minute(f):
+    from son14_minute import minute_features
+    return minute_features(f)[['frac_hour']]
+
+
+def cat_frac(learn, rows):
+    x = lambda f: catboost_features(f).join(minute2_features(learn, f)[['frac_mid2']])
+    return make_catboost().fit(x(learn), learn.tt_sec).predict(x(rows))
+
+
+_PRAC = None
+
+
+def practice_all():
+    global _PRAC
+    if _PRAC is None:
+        pt, ps = load_practice()
+        _PRAC = pd.concat([pt, ps[ps.date.ne(SUNDAY)]], ignore_index=True)
+        _PRAC['row_id'] = 'P' + _PRAC.row_id.astype(str)
+    return _PRAC
+
+
+def plus_prac(learn, rows, **kw):
+    """연습용 데이터(목·금 정답 포함, 일요일 제외)를 학습에 더함. 대회 fold에서만 의미 있음."""
+    if learn.route_id.isin(practice_all().route_id).any():
+        return gbm(learn, rows, **kw)
+    big = pd.concat([learn, practice_all()], ignore_index=True)
+    return gbm(big, rows.reset_index(drop=True), **kw)
+
+
+SEG = ['route_id', 'direction', 'from_stop', 'to_stop']
+
+
+def te_table(src, f, mins):
+    """src의 구간·시각 칸(mins분) 중앙값을 f에 붙임. 없으면 구간·시 중앙값."""
+    s = src.assign(_b=(minute2_features(src, src).frac_mid2 * 60 // mins))
+    x = f.assign(_b=(minute2_features(src, f).frac_mid2 * 60 // mins))
+    a = s.groupby(SEG + ['_b']).tt_sec.median().rename('a')
+    h = s.groupby(SEG + ['arrive_hour']).tt_sec.median().rename('h')
+    r = x.join(a, on=SEG + ['_b']).join(h, on=SEG + ['arrive_hour'])
+    return r.a.fillna(r.h)
+
+
+def te_feature(learn, mins):
+    def fn(f):
+        if f is learn:   # 학습 행: 그 날짜를 뺀 날들로만 (자기 정답 섞임 방지)
+            out = pd.Series(np.nan, index=f.index)
+            for d in f.date.unique():
+                m = f.date.eq(d)
+                out[m] = te_table(f[~m], f[m], mins)
+        else:
+            out = te_table(learn, f, mins)
+        return out.rename(f'te{mins}').to_frame()
+    return fn
+
+
+def gbm_te(learn, rows, mins=20):
+    fn = te_feature(learn, mins)
+    def x(f):
+        return base_features(f).join(minute2_features(learn, f)[['frac_mid2']]).join(fn(f))
+    a, b = as_category(x(learn), x(rows))
+    return np.mean([make_lgbm(min_child_samples=5).fit(a, learn.tt_sec).predict(b),
+                    make_xgb(max_depth=8).fit(a, learn.tt_sec).predict(b)], axis=0)
+
+
+SEED = {'random_state': 1, 'colsample_bytree': .7}
+CONFIGS = {
+    'h2': lambda l, r: gbm(l, r, cols=('frac_hour2',)),
+    'cross_prac': lambda l, r: plus_prac(l, r, extra=[boundary]),
+    'seed1': lambda l, r: gbm(l, r, lgb_kw=SEED, xgb_kw=SEED),
+    'distmin': lambda l, r: gbm(l, r, extra=[dist_minute]),
+    'te20': lambda l, r: gbm_te(l, r, 20),
+    'te10': lambda l, r: gbm_te(l, r, 10),
+    'plus_prac': plus_prac,
+    'son15': lambda l, r: gbm(l, r),
+    'cross': lambda l, r: gbm(l, r, [boundary]),
+    'cat_frac': cat_frac,
+}
+
+
+def folds():
+    c_train, _ = load_contest(); p_train, p_test = load_practice()
+    v = {nm: (c_train[c_train.date.ne(d)], c_train[c_train.date.eq(d)]) for d, nm in
+         {'2024-09-23': 'mon', '2024-09-24': 'tue', '2024-09-25': 'wed'}.items()}
+    v['prac'] = (p_train, p_test[p_test.date.ne(SUNDAY)])
+    return v
+
+
+def score(preds, vals):
+    s = {k: mae(vals[k][1].tt_sec, p) for k, p in preds.items()}
+    s['contest'] = np.mean([s['mon'], s['tue'], s['wed']])
+    return {k: round(float(v), 3) for k, v in s.items()}
+
+
+if __name__ == '__main__':
+    OUT.mkdir(exist_ok=True)
+    vals = folds()
+    for name in sys.argv[1:] or CONFIGS:
+        preds = {}
+        for k, (l, r) in vals.items():
+            preds[k] = CONFIGS[name](l, r)
+            np.save(OUT / f'{name}_{k}.npy', preds[k])
+        print(name, score(preds, vals), flush=True)
