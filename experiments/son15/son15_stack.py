@@ -1,7 +1,7 @@
-"""SON19 2단계 스태킹 검증. 1단계 = son16_grid 후보 28개의 날짜 fold 예측(experiments/son16/preds).
-메타 모델 = LightGBM(L1)이 'SON18 평균에 더할 값'을 학습. 입력 = 28개 예측, 예측 흩어짐, 운행 위치, 시, 거리.
+"""2단계 스태킹 검증. 1단계 = son15_grid 모델 33개의 날짜 fold 예측(preds).
+메타 모델 = LightGBM(L1)이 '14개 평균(avg18)에 더할 값'을 학습. 입력 = 33개 예측 + 14개 평균 + 흩어짐.
 메타 학습은 대회 월·화·수 fold 중 평가일을 뺀 이틀(연습 fold 평가는 사흘 모두) → 날짜 단위로 정직함.
-실행: python experiments/son19/son19_stack.py
+실행: python experiments/son15/son15_stack.py
 """
 import sys
 from pathlib import Path
@@ -10,14 +10,13 @@ import numpy as np
 import pandas as pd
 
 HERE = Path(__file__).resolve().parent
-sys.path[:0] = [str(HERE.parent), str(HERE.parent / 'son14'), str(HERE.parent / 'son16'), str(HERE.parent / 'son18'),
-                str(HERE)]
+sys.path[:0] = [str(HERE.parent), str(HERE.parent / 'son14'), str(HERE.parent / 'son12'), str(HERE)]
 from common import make_lgbm  # noqa: E402
 from son14_features import trip_features  # noqa: E402
-from son18 import MEMBERS  # noqa: E402
-from son19_basepreds import BASE  # noqa: E402
+from son15_grid import MEMBERS  # noqa: E402
+from son15_basepreds import BASE, OUT  # noqa: E402
 
-FOLD_PRED = HERE.parent / 'son16' / 'preds'
+FOLD_PRED = OUT
 CONTEST = ['mon', 'tue', 'wed']
 META = dict(n_estimators=600, learning_rate=.03, num_leaves=31, min_child_samples=100)
 
@@ -45,15 +44,15 @@ def mae(a, b):
 
 
 if __name__ == '__main__':
-    from son16_grid import folds
+    from son15_grid import folds
     vals = folds()
     variants = {
-        'SON18 평균': None,
-        '28개 + 문맥': dict(),
-        '28개만': dict(context=False),
-        'SON18 14개 + 문맥': dict(names=MEMBERS),
-        '28개 + 문맥, 시드 3개': dict(seeds=3),
-        '28개 + 문맥, 잎 15': dict(kw=dict(num_leaves=15, min_child_samples=200, n_estimators=400)),
+        '14개 평균': None,
+        '33개 + 문맥': dict(context=True),
+        '33개': dict(),
+        '14개만 + 문맥': dict(names=MEMBERS, context=True),
+        '33개, 시드 3개': dict(seeds=3),
+        '33개, 잎 15': dict(kw=dict(num_leaves=15, min_child_samples=200, n_estimators=400)),
     }
     for vname, v in variants.items():
         out = {}
@@ -61,7 +60,7 @@ if __name__ == '__main__':
         for k, (_, r) in vals.items():
             v_ = v or {}
             load = lambda n, k=k: np.load(FOLD_PRED / f'{n}_{k}.npy')
-            cache[k] = (meta_frame(r, load, v_.get('names', BASE), v_.get('context', True)), r.tt_sec.to_numpy())
+            cache[k] = (meta_frame(r, load, v_.get('names', BASE), v_.get('context', False)), r.tt_sec.to_numpy())
         for test in vals:
             Xv, yv = cache[test]
             if v is None:

@@ -1,6 +1,6 @@
-"""SON19 1단계: son16_grid의 모든 후보 모델을 대회 전체 학습(월·화·수·토)으로 학습해 대회 목·금 테스트를 예측·저장.
-폴드 예측(월·화·수·연습)은 experiments/son16/preds에 이미 있음.
-실행: python experiments/son19/son19_basepreds.py [config ...]
+"""1단계 테스트 예측: son15_grid의 모든 후보 모델을 대회 전체 학습(월·화·수·토)으로 학습해 대회 목·금 테스트를 예측·저장.
+날짜 fold 예측은 son15_grid.py로 만들어 같은 preds 폴더에 둠.
+실행: python experiments/son15/son15_basepreds.py [config ...]
 """
 import sys
 from pathlib import Path
@@ -9,12 +9,11 @@ import numpy as np
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
-for p in (ROOT / 'experiments' / 'son12', ROOT / 'experiments' / 'son14', ROOT / 'experiments' / 'son16',
-          ROOT / 'experiments' / 'son18', ROOT / 'experiments', HERE):
+for p in (ROOT / 'experiments' / 'son12', ROOT / 'experiments' / 'son14', ROOT / 'experiments', HERE):
     sys.path.insert(0, str(p))
 import son12  # noqa: E402
 from son11 import SUNDAY  # noqa: E402
-from son16_grid import CONFIGS  # noqa: E402
+from son15_grid import CONFIGS  # noqa: E402
 
 OUT = HERE / 'preds'
 BASE = ['big_lgb', 'c_all', 'c_peak', 'c_service', 'cat_frac', 'cross', 'cross3', 'cross5', 'cross_prac',

@@ -39,19 +39,3 @@ def minute3_features(learn, f):
     r['frac_mid3'] = d._fm.fillna(fh3 + d._e / 7200)
     r['filled'] = d._fh.isna() & fh3.notna()
     return r.reindex(f.index)
-
-
-if __name__ == '__main__':
-    sys.path.insert(0, str(HERE.parent))
-    from common import load_contest
-    tr, _ = load_contest()
-    L, V = tr[tr.date.ne('2024-09-25')], tr[tr.date.eq('2024-09-25')]
-    r = minute3_features(L, V)
-    m = minute2_features(L, V)
-    print('결측 frac', m.frac_hour2.isna().mean().round(3), '→', r.frac_hour3.isna().mean().round(3))
-    # 채운 값 정확도: 정답 통행시간으로 계산한 시각과 비교
-    from son16_headway_oracle import true_clock
-    sys.path.insert(0, str(HERE))
-    tc = true_clock(V, V.tt_sec) / 3600
-    x = r[r.filled]
-    print('채운 행', len(x), '실제 시각 계산된 채운 행', tc[x.index].notna().sum())
