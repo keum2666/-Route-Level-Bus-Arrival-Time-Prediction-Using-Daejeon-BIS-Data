@@ -12,7 +12,7 @@ import numpy as np
 import pandas as pd
 
 HERE = Path(__file__).resolve().parent
-sys.path[:0] = [str(HERE.parent), str(HERE.parent / 'son14'), str(HERE)]
+sys.path[:0] = [str(HERE.parent), str(HERE.parent / 'son14'), str(HERE), str(HERE.parent / 'son18')]
 from common import SUNDAY, as_category, base_features, catboost_features, load_contest, load_practice, mae, \
     make_catboost, make_lgbm, make_xgb  # noqa: E402
 from son14_features import add_trips  # noqa: E402
@@ -35,7 +35,10 @@ def gbm(learn, rows, extra=(), cols=('frac_mid2',), lgb_kw=None, xgb_kw=None):
     xgb_kw = {'max_depth': 8, **(xgb_kw or {})}
 
     def x(f):
-        if any(c.endswith('3') for c in cols):   # son16_minute3: 한 시간대 운행까지 채운 분
+        if any(c.endswith('5') for c in cols):   # son18_minute5: 운행 사이 시간을 학습해 채운 분
+            from son18_minute5 import minute5_features
+            r = base_features(f).join(minute5_features(learn, f)[list(cols)])
+        elif any(c.endswith('3') for c in cols):   # son16_minute3: 한 시간대 운행까지 채운 분
             from son16_minute3 import minute3_features
             r = base_features(f).join(minute3_features(learn, f)[list(cols)])
         else:
@@ -178,7 +181,10 @@ def gbm3(learn, rows, col='frac_mid3'):
 
 SEED = {'random_state': 1, 'colsample_bytree': .7}
 M3 = ('frac_mid3',)
+M5 = ('frac_mid5',)
 CONFIGS = {
+    'fill5': lambda l, r: gbm(l, r, cols=M5),
+    'cross5': lambda l, r: gbm(l, r, [boundary], cols=M5),
     'cross3': lambda l, r: gbm(l, r, [boundary], cols=M3),
     'plus_prac3': lambda l, r: plus_prac(l, r, cols=M3),
     'h3': lambda l, r: gbm(l, r, cols=('frac_hour3',)),
