@@ -147,6 +147,7 @@ bis-travel-time-practice/
 | SON14-4 | SON13 + 목·금 `frac_hour2`(구간 통행시간 누적으로 추정한 몇 시 몇 분쯤). 대회 평일 3-fold 23.422 → 23.165 | [son14.md](experiments/son14/son14.md) | [son14_4.py](experiments/son14/son14_4.py) | **24.219** |
 | SON15 | 목·금은 LightGBM(mcs 5)+XGBoost(깊이 8)만, `frac_mid2`(구간 중간 시각). CatBoost·회차 중앙값 뺌. 일요일은 SON12 방식에 1단계 SON1 + `frac_hour2` | [son15.md](experiments/son15/son15.md) | [son15.py](experiments/son15/son15.py) | 미기록 |
 | SON16 | 목·금은 피처 구성이 다른 LightGBM+XGBoost 7개 평균(SON15, 시 경계 표시, 연습용 데이터 추가, frac_hour2, 시드, 거리 기반 분 등). 일요일은 SON15와 같음 | [son16.md](experiments/son16/son16.md) | [son16.py](experiments/son16/son16.py) | 미기록 |
+| SON17 | SON16 예측이 240초 이하인 목·금 행에 통행시간 분포 중앙값 25% 혼합 | [son17.md](experiments/son17/son17.md) | [son17.py](experiments/son17/son17.py) | 미기록 |
 
 대회 퍼블릭 RMSE는 SON8 49.905초, SON9 47.876초, SON10 47.460초, SON12 47.430초, SON13 47.156초, SON14-4 46.814초임.
 
