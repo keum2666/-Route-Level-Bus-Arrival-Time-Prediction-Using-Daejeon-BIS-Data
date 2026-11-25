@@ -145,10 +145,10 @@ bis-travel-time-practice/
 | SON14-2 | SON13 + 목·금 시간대 안 위치 2개 + 시간대 종류 | [son14.md](experiments/son14/son14.md) | [son14_2.py](experiments/son14/son14_2.py) | 미제출 |
 | SON14-3 | SON13 + 목·금 `frac_hour`(거리로 추정한 몇 시 몇 분쯤) | [son14.md](experiments/son14/son14.md) | [son14_3.py](experiments/son14/son14_3.py) | 미기록 |
 | SON14-4 | SON13 + 목·금 `frac_hour2`(구간 통행시간 누적으로 추정한 몇 시 몇 분쯤). 대회 평일 3-fold 23.422 → 23.165 | [son14.md](experiments/son14/son14.md) | [son14_4.py](experiments/son14/son14_4.py) | 24.219 |
-| SON15 | 목·금은 스태킹: 모델 33개(피처 구성이 다른 LGB+XGB 14개 + RF·ET·CatBoost·큰 모델·분위수 등)의 날짜 fold 예측으로 LightGBM 메타 모델을 학습해 14개 평균을 보정. 일요일은 SON12 방식에 1단계 SON1 + `frac_hour2` | [son15.md](experiments/son15/son15.md) | [son15.py](experiments/son15/son15.py) | **24.050** |
-| SON16 | SON15 스태킹에 1단계 모델 5개(운행 피처, 분 정보 없음, CatBoost+분 채우기, LGB만, XGB만) 추가, 메타 입력을 14개 평균과의 차이로. 대회 평일 3-fold 22.905 → 22.864. 일요일은 SON15와 같음 | [son16.md](experiments/son16/son16.md) | [son16.py](experiments/son16/son16.py) | 미기록 |
+| SON15 | 목·금은 스태킹: 모델 33개(피처 구성이 다른 LGB+XGB 14개 + RF·ET·CatBoost·큰 모델·분위수 등)의 날짜 fold 예측으로 LightGBM 메타 모델을 학습해 14개 평균을 보정. 일요일은 SON12 방식에 1단계 SON1 + `frac_hour2` | [son15.md](experiments/son15/son15.md) | [son15.py](experiments/son15/son15.py) | 24.050 |
+| SON16 | SON15 스태킹에 1단계 모델 5개(운행 피처, 분 정보 없음, CatBoost+분 채우기, LGB만, XGB만) 추가, 메타 입력을 14개 평균과의 차이로. 대회 평일 3-fold 22.905 → 22.864. 일요일은 SON15와 같음 | [son16.md](experiments/son16/son16.md) | [son16.py](experiments/son16/son16.py) | **24.002** |
 
-대회 퍼블릭 RMSE는 SON8 49.905초, SON9 47.876초, SON10 47.460초, SON12 47.430초, SON13 47.156초, SON14-4 46.814초, SON15 47.046초임.
+대회 퍼블릭 RMSE는 SON8 49.905초, SON9 47.876초, SON10 47.460초, SON12 47.430초, SON13 47.156초, SON14-4 46.814초, SON15 47.046초, SON16 47.085초임.
 
 ```bash
 python experiments/son3/son3.py     # 검증 표 출력 후 submissions/SON3_submission.csv 저장
