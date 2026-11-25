@@ -48,6 +48,6 @@
 
 ## 대회 결과
 
-Public MAE / RMSE: 미기록
+Public MAE / RMSE: **23.985 / 47.070** (SON16 24.002 / 47.085). 예상 23.94~23.97보다 덜 좋아짐. MAE 0.017초, RMSE 0.015초 좋아짐(검증 개선 0.053초의 약 0.3배)
 
 [SON17 제출 CSV](../../submissions/SON17_submission.csv)
