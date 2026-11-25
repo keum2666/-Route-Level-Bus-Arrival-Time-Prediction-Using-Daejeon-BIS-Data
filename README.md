@@ -150,7 +150,7 @@ bis-travel-time-practice/
 | SON15 | 목·금은 스태킹: 모델 33개(피처 구성이 다른 LGB+XGB 14개 + RF·ET·CatBoost·큰 모델·분위수 등)의 날짜 fold 예측으로 LightGBM 메타 모델을 학습해 14개 평균을 보정. 일요일은 SON12 방식에 1단계 SON1 + `frac_hour2` | [son15.md](experiments/son15/son15.md) | [son15.py](experiments/son15/son15.py) | 24.050 |
 | SON16 | SON15 스태킹에 1단계 모델 5개(운행 피처, 분 정보 없음, CatBoost+분 채우기, LGB만, XGB만) 추가, 메타 입력을 14개 평균과의 차이로. 대회 평일 3-fold 22.905 → 22.864. 일요일은 SON15와 같음 | [son16.md](experiments/son16/son16.md) | [son16.py](experiments/son16/son16.py) | 24.002 |
 | SON17 | SON16 스태킹에 1단계 모델 7개(구간 ID 없음, 차량 ID, 앞뒤 구간 중앙값, 얕은 나무, extra_trees, 노선별, 다른 데이터로만 학습) 추가. 대회 평일 3-fold 22.864 → 22.811. 일요일은 SON16과 같음 | [son17.md](experiments/son17/son17.md) | [son17.py](experiments/son17/son17.py) | **23.985** |
-| SON18 | SON17 스태킹에 1단계 모델 6개(노선×방향별 학습, 1m당 초 정답, 차량 ID 변형 4개) 추가. 대회 평일 3-fold 22.811 → 22.777. 일요일은 SON17과 같음 | [son18.md](experiments/son18/son18.md) | [son18.py](experiments/son18/son18.py) | 미기록 |
+| SON18 | SON17 스태킹에 1단계 모델 6개(노선×방향별 학습 등) + 메타 입력에 시 경계 블록 피처. 대회 평일 3-fold 22.811 → 22.762. 일요일은 보정에 정류장 이름 종류 추가(연습 일요일 27.330 → 27.292) | [son18.md](experiments/son18/son18.md) | [son18.py](experiments/son18/son18.py) | 미기록 |
 
 대회 퍼블릭 RMSE는 SON8 49.905초, SON9 47.876초, SON10 47.460초, SON12 47.430초, SON13 47.156초, SON14-4 46.814초, SON15 47.046초, SON16 47.085초, SON17 47.070초임.
 
