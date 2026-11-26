@@ -105,7 +105,8 @@ bis-travel-time-practice/
 │  ├─ son16/            son16.md, son16.py, 추가 1단계 모델·일요일 스태킹 실험
 │  ├─ son17/            son17.md, son17.py, 추가 1단계 모델 7개
 │  ├─ son18/            son18.md, son18.py, 추가 1단계 모델 6개(노선×방향별 등)
-│  └─ son19/            son19.md, son19.py, 일요일 보정 배율 90%, 평일 후보 실험(효과 없음)
+│  ├─ son19/            son19.md, son19.py, 일요일 보정 배율 90%, 평일 후보 실험(효과 없음)
+│  └─ son20/            son20.md, son20.py, 일요일 보정 섞는 비율 0.2:0.4:0.4
 ├─ src/
 │  └─ evaluate.py       제출 파일 채점 (MAE, RMSE, 첨두시간, 노선별)
 ├─ notebooks/           실습 노트북과 실험 노트북
@@ -153,6 +154,7 @@ bis-travel-time-practice/
 | SON17 | SON16 스태킹에 1단계 모델 7개(구간 ID 없음, 차량 ID, 앞뒤 구간 중앙값, 얕은 나무, extra_trees, 노선별, 다른 데이터로만 학습) 추가. 대회 평일 3-fold 22.864 → 22.811. 일요일은 SON16과 같음 | [son17.md](experiments/son17/son17.md) | [son17.py](experiments/son17/son17.py) | 23.985 |
 | SON18 | SON17 스태킹에 1단계 모델 6개(노선×방향별 학습 등) + 메타 입력에 시 경계 블록 피처. 대회 평일 3-fold 22.811 → 22.762. 일요일은 보정에 정류장 이름 종류 추가(연습 일요일 27.330 → 27.292) | [son18.md](experiments/son18/son18.md) | [son18.py](experiments/son18/son18.py) | 23.951 |
 | SON19 | 목·금은 SON18 그대로. 일요일 보정에서 로그 LightGBM·초 CatBoost 보정 배율을 70% 대신 90% 적용(연습 일요일 27.292 → 27.222) | [son19.md](experiments/son19/son19.md) | [son19.py](experiments/son19/son19.py) | **23.933** |
+| SON20 | SON19에서 일요일 세 보정을 섞는 비율을 0.25:0.5:0.25 → 0.2:0.4:0.4(연습 일요일 27.222 → 27.184) | [son20.md](experiments/son20/son20.md) | [son20.py](experiments/son20/son20.py) | 미기록 |
 
 대회 퍼블릭 RMSE는 SON8 49.905초, SON9 47.876초, SON10 47.460초, SON12 47.430초, SON13 47.156초, SON14-4 46.814초, SON15 47.046초, SON16 47.085초, SON17 47.070초, SON18 47.002초, SON19 46.932초임.
 
