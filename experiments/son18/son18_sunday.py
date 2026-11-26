@@ -69,6 +69,7 @@ def run(name, use_names, use_avg):
         per = err.groupby(sunday.route_nm).mean().round(3).to_dict()
         print(f'{name}: 일요일 {err.mean():.3f}', per, '| 1단계 base 혼자', round(float((x.base - sunday.tt_sec).abs().mean()), 3),
               flush=True)
+        return sunday, pred
     finally:
         son12.make_features, son12.COLUMNS[:] = original_make, original_cols
 
