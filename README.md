@@ -159,10 +159,10 @@ bis-travel-time-practice/
 | SON19 | 목·금은 SON18 그대로. 일요일 보정에서 로그 LightGBM·초 CatBoost 보정 배율을 70% 대신 90% 적용(연습 일요일 27.292 → 27.222) | [son19.md](experiments/son19/son19.md) | [son19.py](experiments/son19/son19.py) | 23.933 |
 | SON20 | SON19에서 일요일 세 보정을 섞는 비율을 0.25:0.5:0.25 → 0.2:0.4:0.4(연습 일요일 27.222 → 27.184) | [son20.md](experiments/son20/son20.md) | [son20.py](experiments/son20/son20.py) | 23.921 |
 | SON21 | SON20에서 일요일 보정 섞기를 SON10 0 : 로그 LightGBM 0.375 : 초 CatBoost 0.5 : 초 CatBoost(입력 전부, 새로) 0.125로(연습 일요일 27.184 → 27.151) | [son21.md](experiments/son21/son21.md) | [son21.py](experiments/son21/son21.py) | 23.900 |
-| SON22 | SON21에서 목·금 메타 입력에 차량 하루 순서·시 블록 위치 피처 추가(대회 평일 22.762 → 22.690, 연습 목·금 25.694 → 25.616), 일요일 보정 입력에 차량 하루 피처 6개 추가(연습 일요일 27.151 → 27.112) | [son22.md](experiments/son22/son22.md) | [son22.py](experiments/son22/son22.py) | **23.815** |
-| SON23 | SON22에서 일요일만: 1단계 SON1식 자리를 차량 순서 모델(s_seq_noveh)로 바꾼 같은 보정을 반 섞기(연습 일요일 27.112 → 26.960) | [son23.md](experiments/son23/son23.md) | [son23.py](experiments/son23/son23.py) | 미기록 |
+| SON22 | SON21에서 목·금 메타 입력에 차량 하루 순서·시 블록 위치 피처 추가(대회 평일 22.762 → 22.690, 연습 목·금 25.694 → 25.616), 일요일 보정 입력에 차량 하루 피처 6개 추가(연습 일요일 27.151 → 27.112) | [son22.md](experiments/son22/son22.md) | [son22.py](experiments/son22/son22.py) | 23.815 |
+| SON23 | SON22에서 일요일만: 1단계 SON1식 자리를 차량 순서 모델(s_seq_noveh)로 바꾼 같은 보정을 반 섞기(연습 일요일 27.112 → 26.960) | [son23.md](experiments/son23/son23.md) | [son23.py](experiments/son23/son23.py) | **23.778** |
 
-대회 퍼블릭 RMSE는 SON8 49.905초, SON9 47.876초, SON10 47.460초, SON12 47.430초, SON13 47.156초, SON14-4 46.814초, SON15 47.046초, SON16 47.085초, SON17 47.070초, SON18 47.002초, SON19 46.932초, SON20 46.762초, SON21 46.557초, SON22 46.222초임.
+대회 퍼블릭 RMSE는 SON8 49.905초, SON9 47.876초, SON10 47.460초, SON12 47.430초, SON13 47.156초, SON14-4 46.814초, SON15 47.046초, SON16 47.085초, SON17 47.070초, SON18 47.002초, SON19 46.932초, SON20 46.762초, SON21 46.557초, SON22 46.222초, SON23 46.126초임.
 
 ```bash
 python experiments/son3/son3.py     # 검증 표 출력 후 submissions/SON3_submission.csv 저장
