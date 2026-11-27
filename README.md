@@ -166,10 +166,10 @@ bis-travel-time-practice/
 | SON22 | SON21에서 목·금 메타 입력에 차량 하루 순서·시 블록 위치 피처 추가(대회 평일 22.762 → 22.690, 연습 목·금 25.694 → 25.616), 일요일 보정 입력에 차량 하루 피처 6개 추가(연습 일요일 27.151 → 27.112) | [son22.md](experiments/son22/son22.md) | [son22.py](experiments/son22/son22.py) | 23.815 |
 | SON23 | SON22에서 일요일만: 1단계 SON1식 자리를 차량 순서 모델(s_seq_noveh)로 바꾼 같은 보정을 반 섞기(연습 일요일 27.112 → 26.960) | [son23.md](experiments/son23/son23.md) | [son23.py](experiments/son23/son23.py) | 23.778 |
 | SON24 | SON23에서 일요일만: base의 CatBoost에도 차량 순서 피처를 넣은 세 번째 보정을 더해 세 base 1/3씩(연습 일요일 26.960 → 26.879) | [son24.md](experiments/son24/son24.md) | [son24.py](experiments/son24/son24.py) | 미기록 |
-| SON25 | SON24에서 목·금 회차 행만 회차 전용 모델 0.25 섞기(대회 평일 22.690 → 22.685, 연습 25.616 → 25.564), 일요일 base 다섯 개 1/5씩(26.879 → 26.827) | [son25.md](experiments/son25/son25.md) | [son25.py](experiments/son25/son25.py) | 미기록 |
+| SON25 | SON24에서 목·금 회차 행만 회차 전용 모델 0.25 섞기(대회 평일 22.690 → 22.685, 연습 25.616 → 25.564), 일요일 base 다섯 개 1/5씩(26.879 → 26.827) | [son25.md](experiments/son25/son25.md) | [son25.py](experiments/son25/son25.py) | 23.722 |
 | SON27 | SON25에서 목·금 메타를 한 번 더: 1회차 예측으로 시 블록·차량 피처를 다시 계산해 2회차 메타, 두 버전 반반(대회 평일 22.696 → 22.662, 연습 25.621 → 25.616) | [son27.md](experiments/son27/son27.md) | [son27.py](experiments/son27/son27.py) | **23.710** |
 
-대회 퍼블릭 RMSE는 SON8 49.905초, SON9 47.876초, SON10 47.460초, SON12 47.430초, SON13 47.156초, SON14-4 46.814초, SON15 47.046초, SON16 47.085초, SON17 47.070초, SON18 47.002초, SON19 46.932초, SON20 46.762초, SON21 46.557초, SON22 46.222초, SON23 46.126초, SON27 45.693초임.
+대회 퍼블릭 RMSE는 SON8 49.905초, SON9 47.876초, SON10 47.460초, SON12 47.430초, SON13 47.156초, SON14-4 46.814초, SON15 47.046초, SON16 47.085초, SON17 47.070초, SON18 47.002초, SON19 46.932초, SON20 46.762초, SON21 46.557초, SON22 46.222초, SON23 46.126초, SON25 45.693초, SON27 45.693초임.
 
 ```bash
 python experiments/son3/son3.py     # 검증 표 출력 후 submissions/SON3_submission.csv 저장
