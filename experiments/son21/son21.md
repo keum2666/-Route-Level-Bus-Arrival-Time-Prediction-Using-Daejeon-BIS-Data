@@ -42,3 +42,11 @@
 Public MAE / RMSE: 미기록. 예상 23.91~23.92(일요일 −0.033 × 테스트 비중 28% ≈ −0.009).
 
 [SON21 제출 CSV](../../submissions/SON21_submission.csv)
+
+## 확인: 받은 데이터에 안 쓴 정보가 있나 (없음)
+
+- data/final: train.parquet(154,327행, 24열), test.parquet(111,563행, 23열 = train에서 tt_sec만 빠짐), sample_submission.csv.
+- data/practice: train·test가 parquet와 csv 두 벌인데 열이 같음(24열). 다른 파일은 Hugging Face 캐시·.gitattributes뿐.
+- 24개 열(노선·차량·방향·배차 간격 평/토/일·첫차·막차·정류장 ID·이름·좌표·순번·거리·날짜·도착 시·정답)은 모두 이미 피처로 씀.
+- 수업 자료(ai-mobility-main)에도 대회 데이터에 대한 추가 정보는 없음.
+- 목·금 날짜×시간대 효과: 연습 목·금에서 시간대별 잔차가 ±2%이고 노선마다 방향이 달라, 노선 제외로 배워 곱하면 25.694 → 25.700(나빠짐).
