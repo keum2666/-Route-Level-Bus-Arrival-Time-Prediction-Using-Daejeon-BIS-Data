@@ -6,6 +6,7 @@
   jam31:    잎 31 그대로 + 그날 혼잡 지수
   log:      잎 31, 메타 목표를 log(정답) − log(avg18)로(가중치 avg18, 초 MAE에 맞춤). 초 목표 메타와 섞기용
   logjam:   log + 그날 혼잡 지수
+  pw05 / pw025 / pw0: SON31 설정에서 메타 학습의 연습(prac) 행 가중치를 0.5 / 0.25 / 0으로(대회 fold에만 영향)
 두 번째 인자 = 시드 시작값(기본 0). 시드만 바꿔 다시 돌려 평균하면 흔들림이 줄어듦. 0이 아니면 파일 이름에 _s값이 붙음.
 """
 import sys
@@ -33,8 +34,10 @@ if VAR in ('leaves63', 'jam'):
 _fit = son15_stack.fit_meta
 
 
-def fit_meta(X, y, seed=0, **kw):  # noqa: F811  시드 시작값 OFF만큼 밀기
-    return _fit(X, y, seed + OFF, **kw)
+def fit_meta(X, y, seed=0, sample_weight=None, **kw):  # noqa: F811  시드 시작값 OFF만큼 밀기
+    if sample_weight is None:
+        return _fit(X, y, seed + OFF, **kw)
+    return son15_stack.make_lgbm(**{**son15_stack.META, 'random_state': seed + OFF}).fit(X, y - X.avg18, sample_weight=sample_weight)
 
 
 
@@ -50,6 +53,17 @@ class LogMeta:
     def predict(self, X):
         a = X.avg18.clip(lower=5).to_numpy()
         return np.expm1(np.log1p(a) + self.m.predict(X)) - X.avg18.to_numpy()
+
+
+PW = {'pw05': .5, 'pw025': .25, 'pw0': 0.0}.get(VAR)
+if PW is not None:
+    def _mp(cache, tr, target, seeds):
+        Xt = pd.concat([cache[k][0] for k in tr]); yt = np.concatenate([cache[k][1] for k in tr])
+        w = np.concatenate([np.full(len(cache[k][1]), PW if k == 'prac' else 1.0) for k in tr])
+        Xv = cache[target][0]
+        add = np.mean([fit_meta(Xt, yt, s, sample_weight=w).predict(Xv) for s in range(seeds)], axis=0)
+        return np.clip(Xv.avg18.to_numpy() + add, 0, None)
+    r.meta_pred = _mp
 
 
 if VAR in ('log', 'logjam'):
@@ -81,7 +95,8 @@ if __name__ == '__main__':
         XT = cache[T][0]
         XvT = pd.concat([XT, r.r2_features(vals[T][1], XT, p1T)], axis=1)
         Xt, yt = pd.concat(parts), np.concatenate(ys)
-        p2 = np.clip(XvT.avg18 + np.mean([fit_meta(Xt, yt, s).predict(XvT) for s in range(3)], axis=0), 0, None).to_numpy()
+        kw = {} if PW is None else {'sample_weight': np.concatenate([np.full(len(cache[k][1]), PW if k == 'prac' else 1.0) for k in tr])}
+        p2 = np.clip(XvT.avg18 + np.mean([fit_meta(Xt, yt, s, **kw).predict(XvT) for s in range(3)], axis=0), 0, None).to_numpy()
         yv = cache[T][1]
         res1[T], res2[T] = round(mae(p1T, yv), 3), round(mae(p2, yv), 3)
         print(TAG, T, '1회차', res1[T], '2회차', res2[T], flush=True)
