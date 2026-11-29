@@ -1,0 +1,60 @@
+"""SON32 후보: SON31(메타 2회차 all)에 메타 설정 바꾸기. 대회 노선 검증(월·화·수)을 기준으로 고름
+(SON31에서 퍼블릭이 대회 쪽 검증을 따름). 실행: python experiments/son32/son32_round2.py 이름
+  base:     SON31 그대로(재현)
+  leaves63: 1·2회차 메타 num_leaves 31 → 63 (SON24 메타 튜닝에서 대회 22.690 → 22.669, 연습 +0.014)
+  jam:      leaves63 + 그날 혼잡 지수(../son29/son29_dayjam.py, 대회 −0.008)
+"""
+import sys
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+HERE = Path(__file__).resolve().parent
+sys.path[:0] = [str(HERE.parent / 'son27'), str(HERE.parent / 'son29')]
+VAR = sys.argv[1] if len(sys.argv) > 1 else 'leaves63'
+sys.argv = sys.argv[:1] + ['all']
+import son27_round2 as r  # noqa: E402
+import son15_stack  # noqa: E402
+import son22_stack3  # noqa: E402
+from son15_grid import folds  # noqa: E402
+from son15_stack import fit_meta, mae  # noqa: E402
+from son16_stack import CONTEST  # noqa: E402
+from son18_block import NAMES  # noqa: E402
+
+if VAR != 'base':
+    son15_stack.META['num_leaves'] = 63
+
+
+def build(vals):
+    cache = son22_stack3.cache_for(NAMES, vals)
+    if VAR == 'jam':
+        from son29_dayjam import dayjam
+        cache = {k: (pd.concat([X, dayjam(vals[k][1], X.avg18.to_numpy())], axis=1), y) for k, (X, y) in cache.items()}
+    return cache
+
+
+if __name__ == '__main__':
+    vals = folds()
+    cache = build(vals)
+    res1, res2 = {}, {}
+    (HERE / 'preds').mkdir(exist_ok=True)
+    for T in vals:
+        tr = r.train_days(T)
+        parts, ys = [], []
+        for k in tr:
+            p1 = r.meta_pred(cache, [j for j in tr if j != k], k, r.SEEDS1)
+            X = cache[k][0]
+            parts.append(pd.concat([X, r.r2_features(vals[k][1], X, p1)], axis=1)); ys.append(cache[k][1])
+        p1T = r.meta_pred(cache, tr, T, r.SEEDS1)
+        XT = cache[T][0]
+        XvT = pd.concat([XT, r.r2_features(vals[T][1], XT, p1T)], axis=1)
+        Xt, yt = pd.concat(parts), np.concatenate(ys)
+        p2 = np.clip(XvT.avg18 + np.mean([fit_meta(Xt, yt, s).predict(XvT) for s in range(3)], axis=0), 0, None).to_numpy()
+        yv = cache[T][1]
+        res1[T], res2[T] = round(mae(p1T, yv), 3), round(mae(p2, yv), 3)
+        print(VAR, T, '1회차', res1[T], '2회차', res2[T], flush=True)
+        np.save(HERE / 'preds' / f'r2_{VAR}_{T}.npy', p2)
+    for d in (res1, res2):
+        d['contest'] = round(float(np.mean([d[k] for k in CONTEST])), 3)
+    print(VAR, '1회차', res1); print(VAR, '2회차', res2)

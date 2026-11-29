@@ -117,7 +117,8 @@ bis-travel-time-practice/
 │  ├─ son28/            son28.md, son28.py, son28_sunround2.py, 일요일 보정 2회차
 │  ├─ son29/            son29.md, 1등 차이 줄이기 확인(CatBoost 메타·그날 혼잡·일요일 블록, 제출 안 함)
 │  ├─ son30/            son30.md, 평일 메타를 일요일 base로(안 됨)
-│  └─ son31/            son31.md, son31.py, 목·금 2회차 all만(확인용)
+│  ├─ son31/            son31.md, son31.py, 목·금 2회차 all만(확인용)
+│  └─ son32/            son32.md, son32.py, son32_round2.py, 목·금 메타 잎 63 + 그날 혼잡 지수
 ├─ src/
 │  └─ evaluate.py       제출 파일 채점 (MAE, RMSE, 첨두시간, 노선별)
 ├─ notebooks/           실습 노트북과 실험 노트북
@@ -174,6 +175,7 @@ bis-travel-time-practice/
 | SON27 | SON25에서 목·금 메타를 한 번 더: 1회차 예측으로 시 블록·차량 피처를 다시 계산해 2회차 메타, 두 버전 반반(대회 평일 22.696 → 22.662, 연습 25.621 → 25.616) | [son27.md](experiments/son27/son27.md) | [son27.py](experiments/son27/son27.py) | 23.710 |
 | SON28 | SON27에서 일요일만: 다섯 base 보정 각각을 1회차 예측으로 만든 피처로 한 번 더(연습 일요일 26.827 → 26.779) | [son28.md](experiments/son28/son28.md) | [son28.py](experiments/son28/son28.py) | 23.701 |
 | SON31 | SON28에서 목·금만 2회차 all 버전 그대로(대회 평일 22.662 → 22.653, 연습 25.616 → 25.641, 확인용) | [son31.md](experiments/son31/son31.md) | [son31.py](experiments/son31/son31.py) | **23.696** |
+| SON32 | SON31에서 목·금 메타 잎 31 → 63 + 그날 혼잡 지수(대회 평일 22.653 → 22.632, 연습 25.641 → 25.678) | [son32.md](experiments/son32/son32.md) | [son32.py](experiments/son32/son32.py) | 미기록 |
 
 대회 퍼블릭 RMSE는 SON8 49.905초, SON9 47.876초, SON10 47.460초, SON12 47.430초, SON13 47.156초, SON14-4 46.814초, SON15 47.046초, SON16 47.085초, SON17 47.070초, SON18 47.002초, SON19 46.932초, SON20 46.762초, SON21 46.557초, SON22 46.222초, SON23 46.126초, SON25 45.693초, SON27 45.693초, SON28 45.630초, SON31 45.655초임.
 
