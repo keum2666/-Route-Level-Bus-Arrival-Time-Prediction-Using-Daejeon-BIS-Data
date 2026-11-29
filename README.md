@@ -172,10 +172,10 @@ bis-travel-time-practice/
 | SON24 | SON23에서 일요일만: base의 CatBoost에도 차량 순서 피처를 넣은 세 번째 보정을 더해 세 base 1/3씩(연습 일요일 26.960 → 26.879) | [son24.md](experiments/son24/son24.md) | [son24.py](experiments/son24/son24.py) | 미기록 |
 | SON25 | SON24에서 목·금 회차 행만 회차 전용 모델 0.25 섞기(대회 평일 22.690 → 22.685, 연습 25.616 → 25.564), 일요일 base 다섯 개 1/5씩(26.879 → 26.827) | [son25.md](experiments/son25/son25.md) | [son25.py](experiments/son25/son25.py) | 23.722 |
 | SON27 | SON25에서 목·금 메타를 한 번 더: 1회차 예측으로 시 블록·차량 피처를 다시 계산해 2회차 메타, 두 버전 반반(대회 평일 22.696 → 22.662, 연습 25.621 → 25.616) | [son27.md](experiments/son27/son27.md) | [son27.py](experiments/son27/son27.py) | 23.710 |
-| SON28 | SON27에서 일요일만: 다섯 base 보정 각각을 1회차 예측으로 만든 피처로 한 번 더(연습 일요일 26.827 → 26.779) | [son28.md](experiments/son28/son28.md) | [son28.py](experiments/son28/son28.py) | **23.701** |
-| SON31 | SON28에서 목·금만 2회차 all 버전 그대로(대회 평일 22.662 → 22.653, 연습 25.616 → 25.641, 확인용) | [son31.md](experiments/son31/son31.md) | [son31.py](experiments/son31/son31.py) | 미기록 |
+| SON28 | SON27에서 일요일만: 다섯 base 보정 각각을 1회차 예측으로 만든 피처로 한 번 더(연습 일요일 26.827 → 26.779) | [son28.md](experiments/son28/son28.md) | [son28.py](experiments/son28/son28.py) | 23.701 |
+| SON31 | SON28에서 목·금만 2회차 all 버전 그대로(대회 평일 22.662 → 22.653, 연습 25.616 → 25.641, 확인용) | [son31.md](experiments/son31/son31.md) | [son31.py](experiments/son31/son31.py) | **23.696** |
 
-대회 퍼블릭 RMSE는 SON8 49.905초, SON9 47.876초, SON10 47.460초, SON12 47.430초, SON13 47.156초, SON14-4 46.814초, SON15 47.046초, SON16 47.085초, SON17 47.070초, SON18 47.002초, SON19 46.932초, SON20 46.762초, SON21 46.557초, SON22 46.222초, SON23 46.126초, SON25 45.693초, SON27 45.693초, SON28 45.630초임.
+대회 퍼블릭 RMSE는 SON8 49.905초, SON9 47.876초, SON10 47.460초, SON12 47.430초, SON13 47.156초, SON14-4 46.814초, SON15 47.046초, SON16 47.085초, SON17 47.070초, SON18 47.002초, SON19 46.932초, SON20 46.762초, SON21 46.557초, SON22 46.222초, SON23 46.126초, SON25 45.693초, SON27 45.693초, SON28 45.630초, SON31 45.655초임.
 
 ```bash
 python experiments/son3/son3.py     # 검증 표 출력 후 submissions/SON3_submission.csv 저장
