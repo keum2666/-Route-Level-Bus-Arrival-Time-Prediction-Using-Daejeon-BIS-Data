@@ -3,6 +3,8 @@
   base:     SON31 그대로(재현)
   leaves63: 1·2회차 메타 num_leaves 31 → 63 (SON24 메타 튜닝에서 대회 22.690 → 22.669, 연습 +0.014)
   jam:      leaves63 + 그날 혼잡 지수(../son29/son29_dayjam.py, 대회 −0.008)
+  jam31:    잎 31 그대로 + 그날 혼잡 지수
+두 번째 인자 = 시드 시작값(기본 0). 시드만 바꿔 다시 돌려 평균하면 흔들림이 줄어듦. 0이 아니면 파일 이름에 _s값이 붙음.
 """
 import sys
 from pathlib import Path
@@ -13,6 +15,8 @@ import pandas as pd
 HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE.parent / 'son27'), str(HERE.parent / 'son29')]
 VAR = sys.argv[1] if len(sys.argv) > 1 else 'leaves63'
+OFF = int(sys.argv[2]) if len(sys.argv) > 2 else 0
+TAG = VAR + (f'_s{OFF}' if OFF else '')
 sys.argv = sys.argv[:1] + ['all']
 import son27_round2 as r  # noqa: E402
 import son15_stack  # noqa: E402
@@ -22,13 +26,21 @@ from son15_stack import fit_meta, mae  # noqa: E402
 from son16_stack import CONTEST  # noqa: E402
 from son18_block import NAMES  # noqa: E402
 
-if VAR != 'base':
+if VAR in ('leaves63', 'jam'):
     son15_stack.META['num_leaves'] = 63
+_fit = son15_stack.fit_meta
+
+
+def fit_meta(X, y, seed=0, **kw):  # noqa: F811  시드 시작값 OFF만큼 밀기
+    return _fit(X, y, seed + OFF, **kw)
+
+
+r.fit_meta = fit_meta
 
 
 def build(vals):
     cache = son22_stack3.cache_for(NAMES, vals)
-    if VAR == 'jam':
+    if VAR in ('jam', 'jam31'):
         from son29_dayjam import dayjam
         cache = {k: (pd.concat([X, dayjam(vals[k][1], X.avg18.to_numpy())], axis=1), y) for k, (X, y) in cache.items()}
     return cache
@@ -53,8 +65,8 @@ if __name__ == '__main__':
         p2 = np.clip(XvT.avg18 + np.mean([fit_meta(Xt, yt, s).predict(XvT) for s in range(3)], axis=0), 0, None).to_numpy()
         yv = cache[T][1]
         res1[T], res2[T] = round(mae(p1T, yv), 3), round(mae(p2, yv), 3)
-        print(VAR, T, '1회차', res1[T], '2회차', res2[T], flush=True)
-        np.save(HERE / 'preds' / f'r2_{VAR}_{T}.npy', p2)
+        print(TAG, T, '1회차', res1[T], '2회차', res2[T], flush=True)
+        np.save(HERE / 'preds' / f'r2_{TAG}_{T}.npy', p2)
     for d in (res1, res2):
         d['contest'] = round(float(np.mean([d[k] for k in CONTEST])), 3)
-    print(VAR, '1회차', res1); print(VAR, '2회차', res2)
+    print(TAG, '1회차', res1); print(TAG, '2회차', res2)
