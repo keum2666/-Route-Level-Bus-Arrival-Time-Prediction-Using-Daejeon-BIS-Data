@@ -122,7 +122,8 @@ bis-travel-time-practice/
 │  ├─ son33/            son33.md, son33.py, SON31·SON32 반반 평균(두 검증 모두 개선)
 │  ├─ son34/            son34.md, son34_stage1.py, 1단계에 그날 정보·데이터 구조 다시 보기(안 됨)
 │  ├─ son35/            son35.md, son35_sunjam.py, 일요일 혼잡 지수·평일 로그 메타(안 됨)
-│  └─ son36/            son36.md, son36.py, SON33 + 로그 메타 0.25(프라이빗 보험용)
+│  ├─ son36/            son36.md, son36.py, SON33 + 로그 메타 0.25(프라이빗 보험용)
+│  └─ son37/            son37.md, son37.py, SON33의 SON31 절반을 연습 가중치 0.5 메타로
 ├─ src/
 │  └─ evaluate.py       제출 파일 채점 (MAE, RMSE, 첨두시간, 노선별)
 ├─ notebooks/           실습 노트북과 실험 노트북
@@ -182,6 +183,7 @@ bis-travel-time-practice/
 | SON32 | SON31에서 목·금 메타 잎 31 → 63 + 그날 혼잡 지수(대회 평일 22.653 → 22.632, 연습 25.641 → 25.678) | [son32.md](experiments/son32/son32.md) | [son32.py](experiments/son32/son32.py) | 미기록 |
 | SON33 | SON31과 SON32 반반 평균. 두 검증 모두 개선(대회 평일 22.653 → 22.631, 연습 25.641 → 25.634), 프라이빗 대비 | [son33.md](experiments/son33/son33.md) | [son33.py](experiments/son33/son33.py) | **23.690** |
 | SON36 | SON33 75% + 로그 목표 메타 25%(연습 25.634 → 약 25.597, 대회 22.631 → 약 22.638), 프라이빗 보험용 | [son36.md](experiments/son36/son36.md) | [son36.py](experiments/son36/son36.py) | 미기록 |
+| SON37 | SON33의 SON31 절반을 메타 연습 가중치 0.5 버전으로(대회 22.631 → 22.624, 연습 같음) | [son37.md](experiments/son37/son37.md) | [son37.py](experiments/son37/son37.py) | 미기록 |
 
 대회 퍼블릭 RMSE는 SON8 49.905초, SON9 47.876초, SON10 47.460초, SON12 47.430초, SON13 47.156초, SON14-4 46.814초, SON15 47.046초, SON16 47.085초, SON17 47.070초, SON18 47.002초, SON19 46.932초, SON20 46.762초, SON21 46.557초, SON22 46.222초, SON23 46.126초, SON25 45.693초, SON27 45.693초, SON28 45.630초, SON31 45.655초, SON33 45.602초임.
 
