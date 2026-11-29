@@ -4,6 +4,8 @@
   leaves63: 1·2회차 메타 num_leaves 31 → 63 (SON24 메타 튜닝에서 대회 22.690 → 22.669, 연습 +0.014)
   jam:      leaves63 + 그날 혼잡 지수(../son29/son29_dayjam.py, 대회 −0.008)
   jam31:    잎 31 그대로 + 그날 혼잡 지수
+  log:      잎 31, 메타 목표를 log(정답) − log(avg18)로(가중치 avg18, 초 MAE에 맞춤). 초 목표 메타와 섞기용
+  logjam:   log + 그날 혼잡 지수
 두 번째 인자 = 시드 시작값(기본 0). 시드만 바꿔 다시 돌려 평균하면 흔들림이 줄어듦. 0이 아니면 파일 이름에 _s값이 붙음.
 """
 import sys
@@ -35,12 +37,29 @@ def fit_meta(X, y, seed=0, **kw):  # noqa: F811  시드 시작값 OFF만큼 밀�
     return _fit(X, y, seed + OFF, **kw)
 
 
+
+
+class LogMeta:
+    """로그 목표 메타. predict는 초 단위 편차(예측 − avg18)를 돌려줘 기존 코드와 같게 씀."""
+
+    def __init__(self, X, y, seed):
+        a = X.avg18.clip(lower=5).to_numpy()
+        self.m = son15_stack.make_lgbm(**{**son15_stack.META, 'random_state': seed + OFF}).fit(
+            X, np.log1p(np.clip(y, 0, None)) - np.log1p(a), sample_weight=a)
+
+    def predict(self, X):
+        a = X.avg18.clip(lower=5).to_numpy()
+        return np.expm1(np.log1p(a) + self.m.predict(X)) - X.avg18.to_numpy()
+
+
+if VAR in ('log', 'logjam'):
+    fit_meta = lambda X, y, seed=0, **kw: LogMeta(X, y, seed)  # noqa: E731,F811
 r.fit_meta = fit_meta
 
 
 def build(vals):
     cache = son22_stack3.cache_for(NAMES, vals)
-    if VAR in ('jam', 'jam31'):
+    if VAR in ('jam', 'jam31', 'logjam'):
         from son29_dayjam import dayjam
         cache = {k: (pd.concat([X, dayjam(vals[k][1], X.avg18.to_numpy())], axis=1), y) for k, (X, y) in cache.items()}
     return cache
