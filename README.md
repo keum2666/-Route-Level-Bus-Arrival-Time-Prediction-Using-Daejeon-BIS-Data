@@ -186,7 +186,8 @@ bis-travel-time-practice/
 | SON37 | SON33의 SON31 절반을 메타 연습 가중치 0.5 버전으로(대회 22.631 → 22.624, 연습 같음) | [son37.md](experiments/son37/son37.md) | [son37.py](experiments/son37/son37.py) | 23.698 |
 
 대회 퍼블릭 RMSE는 SON8 49.905초, SON9 47.876초, SON10 47.460초, SON12 47.430초, SON13 47.156초, SON14-4 46.814초, SON15 47.046초, SON16 47.085초, SON17 47.070초, SON18 47.002초, SON19 46.932초, SON20 46.762초, SON21 46.557초, SON22 46.222초, SON23 46.126초, SON25 45.693초, SON27 45.693초, SON28 45.630초, SON31 45.655초, SON33 45.602초, SON37 45.596초임.
-n**최종 결과: SON33 프라이빗 MAE 23.627(퍼블릭 23.690), 프라이빗 1등.** 제출 27회.
+
+**최종 결과: SON33 프라이빗 MAE 23.627(퍼블릭 23.690), 프라이빗 1등.** 제출 27회.
 
 ```bash
 python experiments/son3/son3.py     # 검증 표 출력 후 submissions/SON3_submission.csv 저장
